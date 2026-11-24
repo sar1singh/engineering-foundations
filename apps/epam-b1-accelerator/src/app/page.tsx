@@ -414,8 +414,8 @@ export default function DashboardPage() {
               />
             </div>
           </div>
-          <div className="text-xs text-zinc-400 font-medium pt-2 border-t border-zinc-800/80">
-            Cox Automotive (2,500 RPS Peak, 3 ADRs)
+          <div className="text-xs text-rose-300 font-medium pt-2 border-t border-zinc-800/80">
+            QUARANTINED — Rebuild Cox facts strictly from 00-control/COX_REALITY_CAPTURE_TEMPLATE.md
           </div>
         </Link>
       </div>
@@ -446,12 +446,12 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { key: 'nfrsReviewed', title: '1. NFR Metrics Verified', desc: '2,500 RPS Peak, P99 < 150ms, RPO=0, RTO < 15m' },
-            { key: 'c4TopologyMastered', title: '2. C4 Level 2 Ingestion Topology', desc: 'API Gateway -> SQS FIFO -> Fargate Worker' },
-            { key: 'adr01Mastered', title: '3. ADR-01: DynamoDB Single-Table', desc: 'Defend sub-10ms reads vs query latency trade-off' },
-            { key: 'adr02Mastered', title: '4. ADR-02: Outbox CDC & EventBridge', desc: 'Transactional syndication with zero silent drops' },
-            { key: 'adr03Mastered', title: '5. ADR-03: Fargate Microservices', desc: 'Blast radius isolation & independent autoscaling' },
-            { key: 'crossExamPracticed', title: '6. Stress-Test Cross-Exam', desc: '6 forensic panel defense scenarios rehearsed' },
+            { key: 'nfrsReviewed', title: '1. Real Metrics Verified', desc: 'Pull real CloudWatch/Grafana metrics in COX_REALITY_CAPTURE_TEMPLATE.md' },
+            { key: 'c4TopologyMastered', title: '2. Real C4 Topology Captured', desc: 'AWS + Node/TS + DynamoDB ONLY (no Fargate/EventBridge/OpenSearch)' },
+            { key: 'adr01Mastered', title: '3. Real Sync/Async Pattern', desc: 'Defend actual sync/async integration boundary & DLQ/idempotency' },
+            { key: 'adr02Mastered', title: '4. Real ConditionExpression', desc: 'Defend actual DynamoDB optimistic concurrency & error handling' },
+            { key: 'adr03Mastered', title: '5. SAS Graduate Work Ready', desc: 'Locate SAS Self-Paced graduate work & check 2-year recency' },
+            { key: 'crossExamPracticed', title: '6. 45-Min Authorship Drill', desc: 'Recorded cross-exam defending authored share (%) with zero guesses' },
           ].map((item) => {
             const isChecked = !!sadStatus[item.key];
             return (
@@ -534,7 +534,7 @@ export default function DashboardPage() {
                   <ul className="space-y-2">
                     <li className="flex items-center space-x-2">
                       <Check className="w-4 h-4 text-indigo-400 flex-shrink-0" />
-                      <span>Verify NFR metrics (2,500 RPS, P99 &lt; 150ms, RPO=0)</span>
+                      <span>Verify real dashboard metrics (zero invented numbers)</span>
                     </li>
                     <li className="flex items-center space-x-2">
                       <Check className="w-4 h-4 text-indigo-400 flex-shrink-0" />

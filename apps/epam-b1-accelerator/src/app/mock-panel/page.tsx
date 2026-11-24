@@ -24,20 +24,20 @@ const INITIAL_MESSAGES: PanelMessage[] = [
     id: 'm-intro',
     sender: 'Dmitry (Chair)',
     avatarColor: 'bg-indigo-600',
-    text: 'Welcome to your EPAM B1 Software Architect Assessment session. I am Dmitry, Committee Chair. With me today are Elena, our Chief Architect for Cloud & Distributed Systems, and Marcus from Enterprise Architecture Governance. We will audit your Cox Automotive Solution Architecture Document and drill into your technical decisions. Whenever you are ready, defend your choices concisely—ideally using an analogy, explicit trade-offs (Gain vs. Sacrifice), and quantifiable metrics.',
+    text: 'QUARANTINED PRACTICE MODE — Do not cite unverified metrics. Defend ONLY real Cox Automotive components (AWS + Node.js/TS + DynamoDB only; no Aurora, Fargate, EventBridge, or OpenSearch) and real CloudWatch/Grafana data.',
     timestamp: 'Assessment Start'
   },
   {
     id: 'm-q1',
     sender: 'Dmitry (Chair)',
     avatarColor: 'bg-indigo-600',
-    text: 'Let us begin with your persistence tier in ADR-01. You chose DynamoDB Single-Table design over Aurora MySQL for your vehicle catalog. Automotive data is inherently relational (Dealers, Showrooms, Vehicles, Appraisals). Why force this into a NoSQL single table? How do you perform complex relational searches without SQL JOINs, and what did you sacrifice?',
+    text: 'Authorship Check: Point to your submitted Cox architecture diagram — which exact components and decisions did YOU personally author versus inherit, and why is Cox on DynamoDB only?',
     timestamp: '00:02'
   }
 ];
 
 export default function MockPanelPage() {
-  const [messages, setMessages] = useLocalStorage<PanelMessage[]>('epam_b1_mock_panel_history', INITIAL_MESSAGES);
+  const [messages, setMessages] = useLocalStorage<PanelMessage[]>('epam_b1_mock_panel_history_v2_quarantined', INITIAL_MESSAGES);
   const [inputAnswer, setInputAnswer] = useState<string>('');
   const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
 
@@ -45,27 +45,27 @@ export default function MockPanelPage() {
     {
       interrogator: 'Elena (Cloud Lead)' as const,
       color: 'bg-cyan-600',
-      question: 'Your NFR states RPO = 0 (zero lost pricing updates) under a 2,500 RPS peak. If your ECS Fargate stream processing workers crash midway through a burst, how does your architecture guarantee zero lost data and prevent duplicate writes?'
+      question: 'Walk through your real sync vs. async integration boundary on Cox. How do you handle duplicate delivery and poison messages without corrupting DynamoDB state?'
     },
     {
       interrogator: 'Marcus (Gov & Arch)' as const,
       color: 'bg-purple-600',
-      question: 'In ADR-03, you rejected distributed locks like Redis Redlock in favor of DynamoDB ConditionExpression. In an exclusive flash sale with 500 buyers clicking reserve at the exact same millisecond, 499 will fail with 409 Conflict. How do you protect user experience and avoid a thundering herd against your database?'
+      question: 'Explain the exact race condition your real DynamoDB ConditionExpression prevents in Node.js/TS. What happens when ConditionalCheckFailedException fires?'
     },
     {
       interrogator: 'Elena (Cloud Lead)' as const,
       color: 'bg-cyan-600',
-      question: 'Your ingestion pipeline is asynchronous (ADR-02), introducing a 2-second eventual consistency lag. What happens when a dealer updates a price from $30,000 to $25,000 and immediately refreshes their portal? How do you solve the read-your-own-writes dilemma?'
+      question: 'Walk through your real DynamoDB partition key, sort key, and GSI design. What happens if one partition gets 100x traffic?'
     },
     {
       interrogator: 'Dmitry (Chair)' as const,
       color: 'bg-indigo-600',
-      question: 'Your RTO is 15 minutes and RPO is 0. If AWS us-east-1 suffers a total regional blackout, walk us step-by-step through your failover execution. What automated vs manual steps occur, and what happens to in-flight messages?'
+      question: 'What are the verified metrics on your CloudWatch/Grafana dashboards, and what breaks first if traffic triples tomorrow? (Do not guess unverified numbers.)'
     },
     {
       interrogator: 'Marcus (Gov & Arch)' as const,
       color: 'bg-purple-600',
-      question: 'Cox Automotive syndicates inventory for competing dealership groups. How do you enforce strict tenant data isolation in a shared DynamoDB single table and prevent Dealer A from viewing or overwriting Dealer B confidential wholesale prices?'
+      question: 'In your SAS Self-Paced graduate work, why did you choose that architectural style and which single decision would you revise today with hindsight?'
     }
   ];
 
@@ -75,19 +75,19 @@ export default function MockPanelPage() {
     const length = text.trim().split(/\s+/).length;
 
     const hasAnalogy = lower.includes('like a') || lower.includes('analogy') || lower.includes('think of') || lower.includes('similar to') || lower.includes('conveyor') || lower.includes('locker') || lower.includes('ledger');
-    const hasTradeoff = lower.includes('trade-off') || lower.includes('tradeoff') || lower.includes('gain') || lower.includes('sacrifice') || lower.includes('at the expense of') || lower.includes('cost') || lower.includes('tax');
-    const hasNumbers = /\d+/.test(text) || lower.includes('rps') || lower.includes('ms') || lower.includes('latency') || lower.includes('rpo') || lower.includes('rto');
-    const hasMechanics = lower.includes('conditionexpression') || lower.includes('dynamodb') || lower.includes('sqs') || lower.includes('dlq') || lower.includes('cqrs') || lower.includes('opensearch') || lower.includes('redis') || lower.includes('idempotent') || lower.includes('iam') || lower.includes('token') || lower.includes('circuit breaker');
+    const hasTradeoff = lower.includes('trade-off') || lower.includes('tradeoff') || lower.includes('gain') || lower.includes('sacrifice') || lower.includes('at the expense of') || lower.includes('cost') || lower.includes('alternative');
+    const hasNumbers = /\d+/.test(text) || lower.includes('unverified') || lower.includes('cloudwatch') || lower.includes('grafana') || lower.includes('latency') || lower.includes('sla');
+    const hasMechanics = lower.includes('conditionexpression') || lower.includes('dynamodb') || lower.includes('sqs') || lower.includes('dlq') || lower.includes('idempotent') || lower.includes('iam') || lower.includes('kms') || lower.includes('circuit breaker') || lower.includes('vpc');
 
     let score: 1 | 2 | 3 | 4 = 1;
     let label: 'Unsatisfactory' | 'Marginal' | 'B1 Solid Pass' | 'B2 Distinction' = 'Unsatisfactory';
     let feedback = '';
 
     const checks = [
-      { item: 'Quantified metrics or SLAs cited (e.g. 2,500 RPS, P99 < 150ms)', passed: hasNumbers },
-      { item: 'Clear Gain vs. Sacrifice trade-off explicitly articulated', passed: hasTradeoff },
-      { item: 'Concrete architectural mechanisms named (DynamoDB, SQS, CQRS, etc.)', passed: hasMechanics },
-      { item: 'Plain-English analogy or conceptual clarity provided', passed: hasAnalogy }
+      { item: 'Verified real metrics cited OR honest UNVERIFIED/dashboard reference (zero guessing)', passed: hasNumbers },
+      { item: 'Clear Gain vs. Sacrifice trade-off & alternative articulated', passed: hasTradeoff },
+      { item: 'Real architectural mechanisms named (DynamoDB, ConditionExpression, IAM, DLQ, etc.)', passed: hasMechanics },
+      { item: 'Plain-English clarity / non-technical framing provided', passed: hasAnalogy }
     ];
 
     const passedCount = checks.filter(c => c.passed).length;
@@ -344,7 +344,7 @@ export default function MockPanelPage() {
         <div className="relative">
           <textarea
             rows={4}
-            placeholder="Type your 30-second committee defense here. Tip: Use an analogy, cite quantitative metrics (2,500 RPS, P99 < 150ms), state what you sacrificed, and define failure recovery..."
+            placeholder="Type your 60-second C-I-S-T defense here. Use ONLY verified real Cox facts/metrics from CloudWatch/Grafana, name explicit trade-offs & alternatives, and never guess unverified numbers..."
             value={inputAnswer}
             onChange={(e) => setInputAnswer(e.target.value)}
             onKeyDown={(e) => {

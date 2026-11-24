@@ -145,7 +145,7 @@ export default function RoadmapPage() {
 
     const hasNumbers = /\d+/.test(text) || lower.includes('rps') || lower.includes('ms') || lower.includes('sla') || lower.includes('latency') || lower.includes('p99');
     const hasTradeoffs = lower.includes('trade-off') || lower.includes('gain') || lower.includes('sacrifice') || lower.includes('cost') || lower.includes('at the expense of');
-    const hasComponents = lower.includes('dynamodb') || lower.includes('sqs') || lower.includes('fargate') || lower.includes('api gateway') || lower.includes('redis') || lower.includes('c4') || lower.includes('eventbridge') || lower.includes('circuit breaker') || lower.includes('hexagonal') || lower.includes('adapter') || lower.includes('pact') || lower.includes('dora') || lower.includes('postgres') || lower.includes('bedrock');
+    const hasComponents = lower.includes('dynamodb') || lower.includes('sqs') || lower.includes('lambda') || lower.includes('api gateway') || lower.includes('redis') || lower.includes('c4') || lower.includes('vpc') || lower.includes('circuit breaker') || lower.includes('hexagonal') || lower.includes('adapter') || lower.includes('iam') || lower.includes('oauth') || lower.includes('postgres') || lower.includes('bedrock');
     const hasFailureHandling = lower.includes('failover') || lower.includes('dlq') || lower.includes('retry') || lower.includes('circuit breaker') || lower.includes('rollback') || lower.includes('partition') || lower.includes('timeout') || lower.includes('mitigat');
 
     const checklist = rubric.map((crit, idx) => {

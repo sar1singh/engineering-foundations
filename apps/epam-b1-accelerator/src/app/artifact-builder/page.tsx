@@ -25,7 +25,7 @@ import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { SADArtifact, ADRItem } from '@/types';
 
 export default function SADWorkbenchPage() {
-  const [sadData, setSadData] = useLocalStorage<SADArtifact>('epam_b1_sad_data', COX_AUTO_SAD_DATA);
+  const [sadData, setSadData] = useLocalStorage<SADArtifact>('epam_b1_sad_data_v2_quarantined', COX_AUTO_SAD_DATA);
   const [activeTab, setActiveTab] = useState<'overview' | 'nfrs' | 'c4' | 'adrs' | 'stress-test'>('overview');
   const [selectedQuestionId, setSelectedQuestionId] = useState<string>('Q1');
   const [revealedStrongAnswer, setRevealedStrongAnswer] = useState<Record<string, boolean>>({});
@@ -141,28 +141,21 @@ ${adr.rejectionRationale}
           </button>
 
           <button
-            onClick={handleCopyMarkdown}
-            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-bold transition-colors border border-zinc-700 shadow-sm"
+            disabled
+            title="Quarantined: Export disabled until real Cox facts are captured in 00-control/COX_REALITY_CAPTURE_TEMPLATE.md"
+            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-zinc-900 text-zinc-500 text-sm font-bold border border-zinc-800 cursor-not-allowed opacity-60"
           >
-            {copiedMd ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-400" />
-                <span>Copied Markdown!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                <span>Copy Markdown</span>
-              </>
-            )}
+            <Copy className="w-4 h-4" />
+            <span>Copy Disabled (Quarantined)</span>
           </button>
 
           <button
-            onClick={handleDownloadMarkdown}
-            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black transition-colors shadow-lg"
+            disabled
+            title="Quarantined: Export disabled until real Cox facts are captured in 00-control/COX_REALITY_CAPTURE_TEMPLATE.md"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/40 text-sm font-black cursor-not-allowed opacity-70"
           >
             <Download className="w-4 h-4" />
-            <span>Download .MD Artifact</span>
+            <span>Export Disabled (Quarantined)</span>
           </button>
         </div>
       </div>
@@ -171,10 +164,10 @@ ${adr.rejectionRationale}
       <div className="flex items-center space-x-2 border-b border-zinc-800 overflow-x-auto pb-1">
         {[
           { id: 'overview', label: '1. Executive Scope & Drivers' },
-          { id: 'nfrs', label: '2. NFR Table (2,500 RPS Peak)' },
+          { id: 'nfrs', label: '2. NFR Table (REBUILD FROM DASHBOARDS)' },
           { id: 'c4', label: '3. C4 Level 2 Container Topology' },
-          { id: 'adrs', label: '4. ADR Decision Matrix (1–3)' },
-          { id: 'stress-test', label: '5. Committee Cross-Exam (6 Qs)', badge: 'Stress Test' }
+          { id: 'adrs', label: '4. Real ADR Matrix' },
+          { id: 'stress-test', label: '5. Authorship Cross-Exam', badge: 'Real Only' }
         ].map(tab => (
           <button
             key={tab.id}
@@ -228,8 +221,8 @@ ${adr.rejectionRationale}
                 <label className="block text-sm font-extrabold uppercase tracking-wider text-zinc-300 mb-2">
                   Key Scale Drivers (At a Glance)
                 </label>
-                <div className="p-3.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm sm:text-base font-mono text-emerald-400 font-bold">
-                  2,500 RPS Peak | 99.95% SLA | P99 &lt; 150ms | RPO=0 | RTO &lt; 15m
+                <div className="p-3.5 bg-zinc-950 border border-rose-500/40 rounded-xl text-sm sm:text-base font-mono text-rose-300 font-bold">
+                  REBUILD FROM WIKI — Pull real CloudWatch/Grafana metrics via COX_REALITY_CAPTURE_TEMPLATE.md
                 </div>
               </div>
             </div>
@@ -318,8 +311,8 @@ ${adr.rejectionRationale}
               <Layers className="w-5 h-5 text-indigo-400" />
               <span>C4 Level 2 Container Ingestion &amp; Syndication Pipeline Narrative</span>
             </h3>
-            <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 text-sm sm:text-base font-mono text-cyan-300 leading-relaxed">
-              API Gateway &rarr; Node.js Ingest Worker (ECS Fargate) &rarr; AWS SQS (Backpressure Buffer) &rarr; Stream Processing Service &rarr; Amazon DynamoDB (Single-Table Store) &rarr; DynamoDB Streams &rarr; EventBridge &rarr; OpenSearch/Algolia Search Cluster.
+            <div className="p-5 rounded-2xl bg-zinc-950 border border-rose-500/40 text-sm sm:text-base font-mono text-rose-300 leading-relaxed">
+              REBUILD FROM WIKI: Real Cox stack is AWS + Node.js/TS + Amazon DynamoDB ONLY (NO Aurora, NO ECS Fargate, NO EventBridge, NO OpenSearch).
             </div>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
               {sadData.c4Topology.flowNarrative}

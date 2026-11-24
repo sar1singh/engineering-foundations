@@ -1,264 +1,38 @@
-````markdown
-# Engineering OS
+# Engineering Foundations — Software Architect (`SwA` B1) Operating System
+> **Mode:** Self-Paced, Readiness-Gated Operating System | **Owner:** Sarwan Singh
 
-A structured operating system for elite engineering growth, interview readiness, and long-term career acceleration.
-
-Primary focus:
-- Senior Backend Engineering
-- FAANG / Top Product Company preparation
-- 60–90+ LPA career jump
-- JavaScript / Node.js depth
-- DSA mastery
-- System Design
-- AWS Architecture
-- Portfolio proof of competence
+## Strictly Linear 2-Hop Non-FAANG Priority
+1. **Stage 1 (NOW — 100% Focus, Self-Paced Readiness-Gated):** Clear **EPAM B1 Software Architect (`SwA`**, discipline `Solution Architecture.Software Architecture`) FIRST. Keep request in `DRAFT` until Steps 0–3 in [00-control/PLAN_4_MONTH.md](00-control/PLAN_4_MONTH.md) pass.
+2. **Stage 2 (Hop 1 — Unlocks ONLY After Clearing B1):** External Software / Solution / Cloud-AI Architect switch (`₹62–72L` base-case / `₹75–80L` fixed stretch — `UNVERIFIED`) + **2 Evident Hands-On GenAI PoCs** + Customer SA Workshop mastery.
+3. **Stage 3 (Hop 2 — 18–24 Months Post-Hop 1 & Gate G2):** Principal Architect / Principal Cloud-AI Solutions Architect / Senior EM (`₹90L–1.1 Cr+` fixed — `UNVERIFIED`), Enterprise AI Governance, consulting, and NDA-safe public authority.
 
 ---
 
-# Current Mission
-
-Convert 10 years of experience into high-leverage interview performance and stronger market positioning.
-
-Immediate target:
-- Strong interview readiness in next 4 months
-- High-quality opportunities
-- Better compensation band
-- Stronger engineering depth
-
----
-
-# Core Principles
-
-- Execution over planning
-- Consistency over intensity
-- Proof over claims
-- Systems over motivation
-- High ROI learning only
-- Track milestones, not days
+## Canonical Control Files (Start Here)
+| File | Purpose |
+|---|---|
+| [00-control/MASTER_ARCHITECT_SYLLABUS.md](00-control/MASTER_ARCHITECT_SYLLABUS.md) | **ONLY Canonical Source of Truth** — weighted B1 core (`30/20/15/15/8/7/5%`), all 38 EPAM skills + pass tests, KB-Compliant Lean Visible Set + Announced View Menu, 60-Second Awareness Shield, Source-Conflict & `UNVERIFIED` Registers. |
+| [00-control/PLAN_4_MONTH.md](00-control/PLAN_4_MONTH.md) | **Self-Paced Readiness-Gated B1 Roadmap** — Ready-Before-Applying Law (`DRAFT` until Steps 0–3 pass → `SUBMITTED` ready for 7–10 day panel), KB-derived rubric, P0 auto-fails, and Risk Register. |
+| [00-control/B1_HLD_ROADMAP_AND_TOPICS.md](00-control/B1_HLD_ROADMAP_AND_TOPICS.md) | 6-Step Live HLD Generation Process, 10 ordered B1 study units (`U1 → U10`), and the locked B1-only NDA-safe companion Video Map (`V0 → V10`, post-Gate G2). |
+| [00-control/B1_CASE_STUDY_PLAYBOOK.md](00-control/B1_CASE_STUDY_PLAYBOOK.md) | 40-min workshop run sheet, Assumption/Decision logs, 12 stakeholder curveballs (`CEO/CSO/CTO/CFO/PO/SA`), non-technical drill, Going Green traps, and 45-min real-Cox + SAS authorship cross-exam. |
+| [00-control/GOING_GREEN_RESOLVED_REFERENCE.md](00-control/GOING_GREEN_RESOLVED_REFERENCE.md) | *(Strictly Private)* Fully worked KB-compliant reference solution for *Going Green* + 4-Level Complexity Escalation Ladder (`L1 → L4`). |
+| [00-control/COX_REALITY_CAPTURE_TEMPLATE.md](00-control/COX_REALITY_CAPTURE_TEMPLATE.md) | *(Strictly Private)* Worksheet for consolidating real Cox Automotive wiki/diagrams + live CloudWatch/Grafana metrics (`DynamoDB only`; zero invented numbers) + personal authored share (`%`). |
+| [00-control/STAGE2_STAGE3_SCALING.md](00-control/STAGE2_STAGE3_SCALING.md) | *(Unlocks Post-B1)* Stage 2 Hop 1 (`₹75–80L` fixed stretch, 2 Evident Hands-On GenAI PoCs, Customer SA Workshop, AWS SAA/SAP, TS machine-coding, live RCA) + Stage 3 Hop 2 (Principal / Senior EM + Enterprise AI Governance). |
+| [00-control/STATE.md](00-control/STATE.md) | Live readiness status, Step 0 checks, app quarantine warning, and active gate locks. |
 
 ---
 
-# Repo Structure
-
+## Repo Structure
 ```text
-00-control/      -> planning, tracking, roadmap, prompts
-01-learning/     -> notes, concepts, architecture learning
-02-practice/     -> DSA, JS, Node, SQL hands-on practice
-03-projects/     -> real portfolio projects
-04-portfolio/    -> resume assets, case studies, proof
-99-archive/      -> deprecated / old material
-````
-
----
-
-# Master Roadmap
-
-Primary source of truth:
-
-```text
-00-control/master-roadmap/
+00-control/                  -> Canonical B1 syllabus, self-paced plan, playbooks, templates & git-ignored private raw vault
+01-learning/                 -> Study notes, concept drills & diagrams
+02-practice/                 -> Hands-on architecture / TS machine-coding / loop-scoped practice (post-B1)
+03-projects/                 -> Original non-confidential reference implementations & Evident GenAI PoCs (post-B1 / public post-Gate G2)
+04-portfolio/                -> Personal architect portfolio spec & assets (redesign locked behind Gate G2)
+apps/epam-b1-accelerator/    -> QUARANTINED legacy app — DO NOT use for Cox facts or SAD export
+99-archive/                  -> Deprecated material
 ```
 
-Contains domain roadmaps for:
-
-* Foundations
-* JavaScript
-* Node.js
-* DSA
-* Databases
-* System Design
-* LLD
-* Tradeoffs
-* AWS
-* Security
-* Performance
-* Case Studies
-* Senior Skills
-* Interviews
-* Career Assets
-* AI Expansion
-
-Start here:
-
-```text
-00-control/master-roadmap/MASTER_INDEX.md
-```
-
----
-
-# Current Priority Order (4-Month Sprint)
-
-1. DSA
-2. JavaScript Internals
-3. Node.js Backend Depth
-4. SQL / Databases
-5. System Design
-6. Interviews
-7. AWS Basics
-8. Portfolio Proof
-
----
-
-# Practice Rules
-
-## DSA
-
-```text
-02-practice/dsa/<topic>/
-```
-
-Example:
-
-```text
-02-practice/dsa/arrays/two-sum.js
-```
-
-## JavaScript
-
-```text
-02-practice/javascript/<topic>/
-```
-
-Example:
-
-```text
-02-practice/javascript/closures/memoize.js
-```
-
-## Node.js
-
-```text
-02-practice/nodejs/<topic>/
-```
-
-## SQL
-
-```text
-02-practice/sql/<topic>/
-```
-
-## System Design
-
-```text
-01-learning/system-design/
-02-practice/system-design/
-```
-
----
-
-# Control Files
-
-```text
-00-control/STATE.md
-00-control/KPI.md
-00-control/MILESTONES.md
-00-control/PLAN_4_MONTH.md
-00-control/PROMPTS.md
-```
-
-Use these to track real progress.
-
----
-
-# Milestone Model
-
-## Milestone 1 — Foundation Ready
-
-* 20 DSA solved
-* Closures + Promises complete
-* SQL joins complete
-* Node basics complete
-
-## Milestone 2 — Backend Ready
-
-* 50 DSA solved
-* Event loop mastered
-* PostgreSQL indexing complete
-* HLD basics complete
-
-## Milestone 3 — Interview Ready
-
-* 100 DSA solved
-* 10 design mocks
-* 5 coding mocks
-* Resume finalized
-
-## Milestone 4 — Offer Ready
-
-* Active interview pipeline
-* Final round confidence
-* Negotiation ready
-
----
-
-# How To Use Daily
-
-## Start of Day
-
-Use AI to generate:
-
-* highest ROI task
-* study plan based on available time
-* exact problems
-* folder path
-* milestone update
-
-## End of Day
-
-Update:
-
-* what completed
-* blockers
-* confidence
-* next availability
-
----
-
-# AI Usage Rules
-
-GitHub = source of truth
-AI = operator layer
-
-Use AI for:
-
-* planning
-* mocks
-* explanations
-* code review
-* weekly audits
-* recovery plans
-
-Do not use AI as fake productivity.
-
----
-
-# Definition of Progress
-
-Real progress is:
-
-* solved problems
-* completed topics
-* improved speed
-* better explanations
-* stronger interviews
-* shipped projects
-* more opportunities
-
-Not:
-
-* reorganizing folders
-* collecting resources
-* endless planning
-
----
-
-# Current Status
-
-System built.
-Roadmap active.
-Execution phase begins now.
-
----
-
-
-_Last updated_: 29-April-2026
+## Non-Negotiable Confidentiality & Gate Locks
+- **`00-control/b1-raw-references/`** is git-ignored and strictly local.
+- **Gate G2 (Post-B1 Result):** All public YouTube videos (`V0 → V10`), portfolio redesigns, and public repos stay frozen until after the EPAM B1 result. Public videos MUST use 100% original, non-confidential scenarios (never EPAM KB cases, SAS Mod 4 slides, *Going Green*, or Cox Automotive internals).
