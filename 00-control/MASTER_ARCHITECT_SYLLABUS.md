@@ -133,6 +133,7 @@
 ---
 
 ## 7. Related Active Files (Clean Control Architecture)
+- **Top 25 Daily-Use Architect Jargons (Plain-English Cheat Sheet — Start Here):** [B1_TOP25_JARGON_CHEATSHEET.md](B1_TOP25_JARGON_CHEATSHEET.md)
 - **Self-Paced Readiness-Gated B1 Roadmap:** [PLAN_4_MONTH.md](PLAN_4_MONTH.md)
 - **Step-by-Step HLD Roadmap, Topic Syllabus (`U1–U10`) & Post-B1 Video Map (`V0–V10`):** [B1_HLD_ROADMAP_AND_TOPICS.md](B1_HLD_ROADMAP_AND_TOPICS.md)
 - **Live Workshop Run Sheet, Curveballs & 45m Cox Cross-Exam Playbook:** [B1_CASE_STUDY_PLAYBOOK.md](B1_CASE_STUDY_PLAYBOOK.md)

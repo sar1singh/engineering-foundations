@@ -10,8 +10,9 @@
 
 ## Primary B1 Control Docs (Start Here)
 - **Sole Source of Truth (Weighted B1 Core + Pass Tests + Awareness Shield):** [MASTER_ARCHITECT_SYLLABUS.md](../MASTER_ARCHITECT_SYLLABUS.md)
+- **Top 25 Daily-Use Architect Jargons (Plain-English Cheat Sheet — Read First):** [B1_TOP25_JARGON_CHEATSHEET.md](../B1_TOP25_JARGON_CHEATSHEET.md)
 - **Self-Paced Readiness-Gated B1 Roadmap (Steps 0–4):** [PLAN_4_MONTH.md](../PLAN_4_MONTH.md)
-- **Step-by-Step HLD Process, 10 B1 Units (`U1–U10`) & Post-B1 Video Map (`V0–V10`):** [B1_HLD_ROADMAP_AND_TOPICS.md](../B1_HLD_ROADMAP_AND_TOPICS.md)
+- **Step-by-Step HLD Process, 10 B1 Units (`U1–U10`), 2025–2026 YouTube Study Playlist (Sec 2B) & Post-B1 Video Map (`V0–V10`):** [B1_HLD_ROADMAP_AND_TOPICS.md](../B1_HLD_ROADMAP_AND_TOPICS.md)
 - **Workshop Run Sheet, Curveballs & 45m Real-Cox Cross-Exam:** [B1_CASE_STUDY_PLAYBOOK.md](../B1_CASE_STUDY_PLAYBOOK.md)
 - **Resolved *"Going Green"* Reference & 4-Level Complexity Ladder *(Private)*:** [GOING_GREEN_RESOLVED_REFERENCE.md](../GOING_GREEN_RESOLVED_REFERENCE.md)
 - **Cox Automotive Real Metrics & Wiki Consolidation Worksheet *(Private)*:** [COX_REALITY_CAPTURE_TEMPLATE.md](../COX_REALITY_CAPTURE_TEMPLATE.md)

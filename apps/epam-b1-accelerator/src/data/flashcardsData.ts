@@ -1,5 +1,11 @@
 import { FlashcardItem } from '@/types';
 
+/**
+ * SANITIZED GENERIC CONCEPT FLASHCARDS (2026-11-25)
+ * Legacy AI-fabricated Cox Automotive claims (2,500 RPS, OpenSearch, ECS Fargate,
+ * EventBridge, Aurora, RPO=0) have been purged. All defense scripts below are
+ * generic architecture examples only — NEVER cite them as real Cox facts.
+ */
 export const FLASHCARDS_DATA: FlashcardItem[] = [
   {
     id: 'card-01',
@@ -7,7 +13,7 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Consistency & Transactions',
     analogy: 'A telephone banking service during a cell tower blackout: Either the bank stops processing withdrawals because branches cannot talk to each other (CP - Consistency over Availability), or each branch keeps dispensing money based on local notes, risking an overdraft (AP - Availability over Consistency).',
     gainVsSacrifice: 'Gain: CP guarantees every read gets the most recent write or errors out; AP guarantees every request receives a non-error response without recent-write guarantees. Sacrifice: In network partitions, you cannot have both simultaneous universal availability and strict consistency.',
-    defenseScript30s: 'Under the CAP theorem, network partitions are inevitable in distributed systems. At Cox Automotive, we design for AP in our consumer search catalog—prioritizing 99.95% availability with sub-second response times over instantaneous consistency. Conversely, for vehicle reservation holds, we switch to CP semantics using DynamoDB conditional writes, sacrificing availability under split-brain to prevent double-selling.',
+    defenseScript30s: 'Under the CAP theorem, network partitions are inevitable in distributed systems. For a read-heavy consumer catalog, we can favor AP—prioritizing high availability and fast reads over instantaneous consistency. For checkout holds or financial payouts, we switch to CP semantics using atomic conditional writes or ACID transactions, sacrificing availability under split-brain to prevent double-booking.',
     antiPattern: 'Claiming your cloud system is "CA" (Consistent and Available). Network partitions will occur in distributed networks; CA can only exist on a single machine.',
     realWorldScenario: 'Consumer catalog search tolerates 2-second stale price (AP), while checkout hold requires atomic reservation (CP).'
   },
@@ -37,9 +43,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Messaging & Events',
     analogy: 'Writing an outbound letter in your personal ledger book in the same transaction as paying your bill, and having a mail clerk continuously pick up any unmailed ledger entries and drop them in the postal box.',
     gainVsSacrifice: 'Gain: Guarantees dual-write consistency between your local database update and outbound message broker without distributed 2PC transactions. Sacrifice: Requires an asynchronous polling or CDC process (e.g., Debezium, DynamoDB Streams) and at-least-once deduplication logic downstream.',
-    defenseScript30s: 'To avoid the dual-write problem—where a database commit succeeds but the message broker publish fails—we implement the Transactional Outbox pattern. In DynamoDB, we update the vehicle entity in the primary table; DynamoDB Streams automatically acts as the CDC mechanism, streaming the committed transaction log to Amazon EventBridge with zero dual-write race conditions.',
+    defenseScript30s: 'To avoid the dual-write problem—where a database commit succeeds but the message broker publish fails—use the Transactional Outbox pattern. Write the domain update and outbox event atomically in the same transaction (or use DynamoDB Streams as CDC) so a reliable relay publishes the event downstream with zero dual-write race conditions.',
     antiPattern: 'Writing `await db.save(order)` immediately followed by `await sns.publish(order)`. If the app crashes between these lines, data drifts permanently.',
-    realWorldScenario: 'Dealer updates vehicle price: DynamoDB updates, and DynamoDB Streams reliably triggers downstream OpenSearch indexing.'
+    realWorldScenario: 'An order service updates state in its primary DB and relies on an outbox relay or CDC stream to trigger downstream notifications.'
   },
   {
     id: 'card-05',
@@ -47,9 +53,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Storage & Caching',
     analogy: 'A restaurant kitchen where chefs write orders on a strict cooking board (Command Model), while a digital scoreboard in the dining room continuously updates table meal statuses for diners (Query Model).',
     gainVsSacrifice: 'Gain: Allows optimizing the write datastore for high-throughput normalization or key-value speed, while optimizing the read datastore for complex multi-dimensional searching. Sacrifice: Introduces eventual consistency lag between command mutations and query visibility.',
-    defenseScript30s: 'We apply CQRS in our vehicle catalog: Our write model is Amazon DynamoDB, optimized with single-table design for 2,500 RPS key-value writes and condition checks. Our read model is Amazon OpenSearch, populated asynchronously via DynamoDB Streams, allowing consumer portals to execute rich faceted filters across make, model, price, and geographic radius without impacting write IOPS.',
+    defenseScript30s: 'In an asymmetric read/write system, CQRS separates the transactional write store from an optimized read replica or search index populated asynchronously. This lets heavy reporting or faceted search run freely without degrading live transactional writes.',
     antiPattern: 'Attempting to run complex aggregate analytical queries and full-text searches directly against your high-throughput OLTP database.',
-    realWorldScenario: 'High-speed dealer price updates committed to DynamoDB; consumers querying cars with 15 facet filters on OpenSearch.'
+    realWorldScenario: 'Live student quiz writes hit a transactional DB while heavy B2B employer reporting reads from an asynchronous read model.'
   },
   {
     id: 'card-06',
@@ -77,9 +83,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Storage & Caching',
     analogy: 'Splitting an encyclopedic library across 26 rooms alphabetically: A-B in Room 1, C-D in Room 2. If all popular inquiries start with "S", Room 19 has a massive line while other rooms sit empty.',
     gainVsSacrifice: 'Gain: Horizontal scalability past single-node storage and IOPS limits. Sacrifice: Loss of cross-shard transactions, complex scatter-gather queries, and high risk of "hot partitions" if keys are poorly distributed.',
-    defenseScript30s: 'In DynamoDB, picking the right Partition Key is the most critical architectural decision. We avoid low-cardinality keys like `CarMake` (which would create severe hot partition throttling on Ford or Toyota) and instead use composite high-cardinality keys like `DEALER#<dealerId>`. This uniformly distributes our 2,500 RPS write load across DynamoDB internal storage partitions.',
+    defenseScript30s: 'In DynamoDB, picking the right Partition Key is the most critical architectural decision. Avoid low-cardinality keys like `Status` or `Category` (which create severe hot partition throttling) and instead choose high-cardinality composite keys (or write-sharding suffixes) so write load spreads evenly across storage partitions.',
     antiPattern: 'Using dates or status flags (e.g., `STATUS#ACTIVE`) as partition keys, concentrating all write traffic on the current day’s single partition.',
-    realWorldScenario: 'DynamoDB table partitioning across 10,000 dealership IDs guarantees even distribution of IOPS across SSD storage nodes.'
+    realWorldScenario: 'Partitioning a multi-tenant table by high-cardinality tenant/entity keys guarantees even distribution of throughput across storage nodes.'
   },
   {
     id: 'card-09',
@@ -87,9 +93,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Resiliency & Patterns',
     analogy: 'Watertight compartments inside the hull of a ship: if water breaches Compartment 3, only that compartment floods, preventing the entire vessel from sinking to the bottom of the ocean.',
     gainVsSacrifice: 'Gain: Isolates critical services from non-critical failures; guarantees that a runaway background batch job cannot starve real-time checkout APIs of threads or memory. Sacrifice: Requires partitioned resource pools (thread pools, container clusters, or database connections).',
-    defenseScript30s: 'We implement bulkheads across our compute and database tiers. In ECS, our background dealer feed ingestion workers run in a dedicated Fargate cluster isolated from consumer-facing search APIs. Even if a malformed dealer feed triggers a 100% CPU spike in the ingestion workers, consumer search queries continue operating at full capacity without thread starvation.',
+    defenseScript30s: 'Bulkheads isolate critical user-facing APIs from heavy background jobs by giving them separate worker pools, queues, or compute services. Even if a malformed batch file spikes background worker CPU to 100%, live customer requests continue running unaffected without thread starvation.',
     antiPattern: 'Running background CSV imports, real-time consumer APIs, and reporting queries on a single shared thread pool or database connection pool.',
-    realWorldScenario: 'Dealer feed CSV processing spikes to 100% CPU on worker cluster; public Autotrader vehicle search remains unaffected.'
+    realWorldScenario: 'Background CSV export workers spike to 100% CPU while live checkout APIs run in an isolated service pool.'
   },
   {
     id: 'card-10',
@@ -107,9 +113,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Storage & Caching',
     analogy: 'Cache-Aside is checking your personal notebook first, and if the phone number is missing, looking up the phone directory and jotting it down. Write-Behind is scribbling notes on a scratchpad and letting your assistant update the master filing cabinet later tonight.',
     gainVsSacrifice: 'Gain: Cache-Aside is resilient: database is primary, cache misses are self-healing. Write-Behind offers ultra-fast write acknowledgments. Sacrifice: Write-Behind risks permanent data loss if the cache server crashes before flushing to disk.',
-    defenseScript30s: 'We use the Cache-Aside pattern with Redis for consumer catalog lookups: the application reads from Redis; on a cache miss, it reads from OpenSearch, writes back to Redis with a 5-minute TTL, and returns. We explicitly rejected Write-Behind for vehicle inventory because an in-memory crash would violate our RPO=0 requirement for pricing updates.',
+    defenseScript30s: 'With Cache-Aside, the app checks Redis first; on a cache miss, it reads the primary database, populates Redis with a TTL, and returns. Avoid Write-Behind for financial or critical state because an in-memory cache crash before flushing to disk causes silent data loss.',
     antiPattern: 'Using Write-Behind caching for financial transactions or pricing data without battery-backed persistent queues, leading to silent data loss upon node reboot.',
-    realWorldScenario: 'Vehicle detail pages read from Redis; cache miss queries OpenSearch and repopulates Redis with a 300-second TTL.'
+    realWorldScenario: 'Course catalog pages read from Redis; cache miss queries PostgreSQL and repopulates Redis with a 5-minute TTL.'
   },
   {
     id: 'card-12',
@@ -117,7 +123,7 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Security & Topology',
     analogy: 'Google Maps zoom levels: Level 1 is the continent view showing neighboring countries; Level 2 is the city map showing major highways; Level 3 is the street view showing individual buildings and parking lots.',
     gainVsSacrifice: 'Gain: Consistent, hierarchical architecture documentation that bridges non-technical executives down to day-to-day developers without visual chaos. Sacrifice: Requires discipline to maintain separate diagram views as the code evolves.',
-    defenseScript30s: 'I document all architectures using Simon Brown’s C4 Model: Level 1 (Context) depicts external dealers, buyers, and our system boundaries. Level 2 (Container) shows our API Gateway, ECS Fargate services, SQS queues, and DynamoDB datastores. Level 3 (Component) details internal module boundaries—such as Ingestion Controllers, Validation Services, and DynamoDB Adapters.',
+    defenseScript30s: 'Simon Brown’s C4 Model separates architecture into clean zoom levels: Level 1 (Context) shows actors and external systems; Level 2 (Container) shows deployable apps, databases, and queues; Level 3 (Component) shows internal module boundaries inside a single container.',
     antiPattern: 'Drawing a single "mega-diagram" crammed with cloud icons, class names, database tables, and user personas on one confusing slide.',
     realWorldScenario: 'Presenting Level 1 Context diagram to the VP of Product, Level 2 Container to DevOps, and Level 3 Component to sprint developers.'
   },
@@ -137,9 +143,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Messaging & Events',
     analogy: 'Bank tellers serving a single line of customers: whichever teller becomes free immediately calls the next customer at the front of the rope.',
     gainVsSacrifice: 'Gain: Dynamic horizontal scaling of worker pools based on backlog queue depth; automatic load balancing without worker coordination. Sacrifice: Message processing order is non-deterministic unless strict FIFO partitioning is enforced.',
-    defenseScript30s: 'We process the Cox Automotive SQS ingestion queue using the Competing Consumers pattern. Multiple ECS Fargate worker tasks concurrently pull batches of 10 messages from SQS. As queue depth increases during morning surges, AWS Auto Scaling adds worker tasks dynamically, scaling consumer throughput linearly without changing message routing logic.',
+    defenseScript30s: 'With the Competing Consumers pattern, multiple stateless workers pull batches concurrently from an SQS queue. As queue depth spikes, auto-scaling adds workers linearly to drain the backlog without changing producer routing logic.',
     antiPattern: 'Assigning dedicated point-to-point queues per worker instance, creating unbalanced bottlenecks when one worker slows down.',
-    realWorldScenario: 'A queue of 50,000 inventory updates processed by 10 competing Fargate tasks, scaling to 30 tasks when queue depth exceeds threshold.'
+    realWorldScenario: 'A backlog of 50,000 async jobs processed by competing stateless workers that scale out automatically on queue depth.'
   },
   {
     id: 'card-15',
@@ -147,7 +153,7 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Resiliency & Patterns',
     analogy: 'A strangler fig seed taking root in the branches of a host tree, slowly growing aerial roots downward until it completely surrounds and replaces the old tree trunk without the forest collapsing.',
     gainVsSacrifice: 'Gain: Low-risk, incremental modernization of legacy monoliths without a catastrophic big-bang cutover. Sacrifice: Requires maintaining an Anti-Corruption Layer (ACL) and routing proxy during the prolonged coexistence phase.',
-    defenseScript30s: 'To modernize Cox Automotive’s legacy on-premise inventory monolith, we deployed an API Gateway routing proxy in front of the legacy system. We carved out the high-volume vehicle syndication subdomain first, routing those routes to our new AWS serverless architecture while proxying remaining administrative traffic to the monolith. Over 9 months, the legacy system was decommissioned safely.',
+    defenseScript30s: 'To modernize a legacy monolith safely, place a routing proxy in front of it, carve out one bounded context at a time into a new service behind an Anti-Corruption Layer, and gradually shift traffic until the legacy system can be retired with zero big-bang risk.',
     antiPattern: 'Attempting a 2-year big-bang rewrite where the new system is built in secret and cut over in a single weekend.',
     realWorldScenario: 'Routing `/api/v2/inventory` to AWS ECS microservices while `/api/v1/billing` remains pointed at the legacy on-premise mainframe.'
   },
@@ -177,9 +183,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Resiliency & Patterns',
     analogy: 'A highway on-ramp metering traffic light: during rush hour, cars are held at the ramp signal for a few seconds to prevent the entire multi-lane freeway from grinding to a gridlocked stop.',
     gainVsSacrifice: 'Gain: Prevents downstream databases and services from being overwhelmed and crashing during sudden upstream traffic spikes. Sacrifice: Ingestion becomes asynchronous; clients receive HTTP 202 Accepted and must tolerate queuing lag.',
-    defenseScript30s: 'We protect our DynamoDB and OpenSearch clusters using Queue-Based Load Leveling via Amazon SQS. When dealer batch feeds spike to 2,500 RPS, API Gateway writes to SQS in under 50ms and returns HTTP 202. Downstream ECS workers consume messages at a controlled, sustainable rate, completely buffering traffic spikes without overwhelming database IOPS.',
+    defenseScript30s: 'Queue-Based Load Leveling protects downstream databases during traffic bursts: the API validates and enqueues work into Amazon SQS, returning HTTP 202 fast, while downstream workers drain messages at a steady, sustainable rate.',
     antiPattern: 'Connecting synchronous web controllers directly to relational databases without a buffer queue, causing database connection exhaustion during marketing campaigns.',
-    realWorldScenario: 'Morning inventory dump of 500,000 cars buffered in SQS; workers process at steady 1,200 RPS without dropping a single packet.'
+    realWorldScenario: 'A sudden burst of webhook events buffered in SQS so workers write to the database at a controlled pace without dropping requests.'
   },
   {
     id: 'card-19',
@@ -187,9 +193,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Storage & Caching',
     analogy: 'Read Replicas are photocopying a textbook so 50 students can read simultaneously. Horizontal Sharding is ripping the 1,000-page textbook into 10 chapters and distributing one chapter to each student because the whole book won’t fit on anyone’s desk.',
     gainVsSacrifice: 'Gain: Read Replicas scale read-heavy workloads easily with minimal app changes. Sharding scales write throughput and massive dataset sizes. Sacrifice: Read replicas do not help write-heavy bottlenecks and suffer from replication lag; sharding adds immense query complexity.',
-    defenseScript30s: 'For our relational metadata store, we deploy Aurora Read Replicas across multiple AZs to scale read-heavy dealer reporting queries. However, for our core vehicle catalog where writes reach 2,500 RPS, read replicas would fail because writes are the primary bottleneck. We therefore adopted DynamoDB, which natively shards data across storage partitions based on partition key hashes.',
+    defenseScript30s: 'Use Read Replicas when reads are the bottleneck (such as heavy reporting dashboards on PostgreSQL). When write throughput or dataset size exceeds a single primary node, read replicas cannot help—you need Horizontal Sharding (or a natively partitioned datastore like DynamoDB).',
     antiPattern: 'Adding 5 read replicas to fix a slow database whose CPU is at 99% due to heavy un-sharded write locks.',
-    realWorldScenario: 'Scaling reporting dashboards using Aurora read replicas vs. scaling 2,500 RPS inventory writes using partitioned DynamoDB.'
+    realWorldScenario: 'Scaling reporting dashboards with SQL read replicas vs. scaling high-throughput writes across partitioned storage.'
   },
   {
     id: 'card-20',
@@ -197,7 +203,7 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Consistency & Transactions',
     analogy: 'A banking checkbook ledger: instead of storing only your current account balance ($450), the ledger records every individual deposit and withdrawal. Your balance is calculated by replaying all historical ledger entries.',
     gainVsSacrifice: 'Gain: Complete, immutable audit log, time-travel debugging, and the ability to project state into multiple different read models. Sacrifice: Event schema evolution complexity, eventual consistency, and the necessity of periodic snapshotting for performance.',
-    defenseScript30s: 'In our vehicle appraisal and pricing subdomain, we implement Event Sourcing: Every price adjustment, wholesale discount, and dealer appraisal is stored as an immutable domain event (`VehiclePriceAdjusted`, `AppraisalCalculated`). This provides Cox Automotive with an audit trail required for regulatory compliance, while projection handlers materialize the current state into DynamoDB.',
+    defenseScript30s: 'Event Sourcing stores every state change as an immutable append-only event rather than overwriting a single row, giving a complete audit trail and allowing multiple read projections—at the trade-off of schema evolution and eventual consistency.',
     antiPattern: 'Overwriting the current row in a database with `UPDATE vehicles SET price = 25000` when business stakeholders need historical price audit trails.',
     realWorldScenario: 'Vehicle valuation history tracking every price drop over 60 days to display "Price dropped $1,500 recently" badges.'
   },
@@ -227,7 +233,7 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Resiliency & Patterns',
     analogy: 'Blue/Green is having two identical stages at a music festival: Stage A is live while Stage B is sound-checked in silence, then the spotlight switches instantly. Canary is sending a coal miner’s canary into a mine shaft first to test air safety before sending the full crew.',
     gainVsSacrifice: 'Gain: Zero downtime during deployments; instant rollback if defects appear. Canary limits the blast radius of critical bugs to a tiny percentage of users. Sacrifice: Blue/Green requires 2x infrastructure capacity during deployment; Canary requires advanced traffic routing and error telemetry.',
-    defenseScript30s: 'We deploy our ECS Fargate microservices using Canary Deployments managed by AWS CodeDeploy: 10% of production traffic is routed to the new container revision for 15 minutes while Datadog and CloudWatch track HTTP 5xx error rates and P99 latency. If error rates exceed 0.5%, traffic automatically rolls back to the stable revision with zero downtime.',
+    defenseScript30s: 'Canary Deployments route a small slice (e.g., 5–10%) of live traffic to the new release while automated alarms watch 5xx errors and latency. If metrics degrade, traffic shifts back immediately with minimal blast radius.',
     antiPattern: 'Deploying in-place rolling restarts without health checks, replacing healthy containers with crashing containers until 100% of the fleet is dead.',
     realWorldScenario: 'Routing 5% of dealer syndication traffic to a new ingestion version; monitoring error rates before rolling out to 100% of fleet.'
   },
@@ -247,9 +253,9 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Security & Topology',
     analogy: 'A motorcycle sidecar attached to the main bike: the rider steers the motorcycle (business logic), while the passenger in the sidecar operates the GPS navigator and radio antenna (logging, mTLS, metrics).',
     gainVsSacrifice: 'Gain: Separates cross-cutting infrastructure concerns (logging, proxying, secret rotation) from application code in a polyglot-friendly manner. Sacrifice: Increases pod/task memory footprint and local inter-process network overhead.',
-    defenseScript30s: 'In our ECS Fargate task definitions, we implement the Sidecar Pattern using AWS Distro for OpenTelemetry and FluentBit containers. The main Node.js application container focuses purely on automotive syndication logic, emitting traces and logs to `localhost`. The sidecar container handles batching, compression, and exporting to CloudWatch and Datadog without stealing CPU cycles from the main thread.',
+    defenseScript30s: 'With the Sidecar Pattern, an auxiliary container handles cross-cutting concerns like log shipping, OpenTelemetry collection, or mTLS alongside the main application container—keeping business code clean at the trade-off of extra memory per task.',
     antiPattern: 'Hardcoding complex custom logging, metric aggregation, and mTLS rotation libraries directly inside every microservice codebase.',
-    realWorldScenario: 'Running an Envoy or FluentBit sidecar next to a Node.js container to stream structured logs asynchronously to OpenSearch.'
+    realWorldScenario: 'Running an OpenTelemetry or FluentBit sidecar next to an app container to ship structured logs and traces.'
   },
   {
     id: 'card-26',
@@ -267,7 +273,7 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Resiliency & Patterns',
     analogy: 'RPO (Recovery Point Objective) is how much work you lose if your computer crashes: saving your file every 15 minutes means RPO is 15 minutes of work. RTO (Recovery Time Objective) is how long it takes you to borrow a backup laptop and resume working.',
     gainVsSacrifice: 'Gain: Defines explicit, legally defensible recovery boundaries for business continuity. Sacrifice: Lowering RPO and RTO to near-zero requires exponential increases in cloud infrastructure spend (Active-Active multi-region).',
-    defenseScript30s: 'In our Cox Automotive SAD, we architect for an RPO = 0 on pricing data (zero lost transactions) achieved via SQS FIFO and DynamoDB Point-in-Time Recovery. Our RTO is under 15 minutes for regional disaster recovery, supported by automated Route 53 DNS failover to our warm standby ECS cluster in us-west-2 with DynamoDB Global Tables replication.',
+    defenseScript30s: 'Always align DR tier to real business RPO/RTO and budget: Backup & Restore (cheapest, hours RTO), Pilot Light (minutes–hours), Warm Standby (minutes), and Multi-Region Active-Active (near-zero RPO/RTO, highest cost and write-conflict complexity).',
     antiPattern: 'Claiming an RTO of "0 seconds" without paying for an active-active multi-region deployment across every data store and broker tier.',
     realWorldScenario: 'Primary region data center power failure: Route 53 switches to secondary region in 2 minutes, recovering within the 15-minute RTO SLA.'
   },
@@ -297,7 +303,7 @@ export const FLASHCARDS_DATA: FlashcardItem[] = [
     category: 'Consistency & Transactions',
     analogy: 'PACELC expands CAP by asking what happens during normal, sunny days: If there is a Partition (P), choose Availability (A) or Consistency (C); Else (E), choose Latency (L) or Consistency (C).',
     gainVsSacrifice: 'Gain: Provides a realistic evaluation of distributed databases during normal non-partition operation (Latency vs. Strong Consistency). Sacrifice: Requires deeper understanding of quorum reads/writes and replica synchronization mechanics.',
-    defenseScript30s: 'The PACELC theorem is the modern evolution of CAP. In our Cox Automotive design, DynamoDB operates as a PA/EL system: If Partitioned, it chooses Availability over Consistency; Else, it prioritizes Latency over Consistency by defaulting to Eventually Consistent Reads (yielding 3-5ms latency). When strong consistency is required for reservations, we explicitly pass `ConsistentRead: true`, trading away latency for linearizability.',
+    defenseScript30s: 'PACELC extends CAP to normal operation: DynamoDB defaults to PA/EL (favoring low latency with eventually consistent reads), and allows opting into strongly consistent reads per request when strict linearizability matters.',
     antiPattern: 'Evaluating distributed database performance purely under partition failure while ignoring normal-state latency trade-offs.',
     realWorldScenario: 'Querying car catalog with eventually consistent reads for 4ms speed (EL), vs. querying hold status with strongly consistent read (EC).'
   }
