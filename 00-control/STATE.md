@@ -1,15 +1,19 @@
 # STATE
-> **Mode:** Self-Paced, Readiness-Gated Operating System (Single Source of Truth Enforced — zero hardcoded calendar deadlines)
+> **Mode (Locked 2026-12-08):** **EXTERNAL-FIRST CAREER CAMPAIGN** (EPAM B1 **PAUSED IN `DRAFT`** due to Q1 Cox downsizing, non-reusable 15p NDA SAD cost & small after-tax hike; verified **60-day official notice** for both A4 & B1 — execute plan in [CAREER_JUMP_PLAN.md](../../lifeos-hq/01-career/CAREER_JUMP_PLAN.md)).
 
-- **Current Role & Baseline:** Lead Software Engineer (EPAM Systems — Grade A4, 10+ yrs, Node.js / TypeScript / AWS | Current Fixed CTC: `₹40 LPA` | Holds SAS Self-Paced badge & Anthropic Claude Certified Architect – Associate)
-- **Strictly Linear 2-Hop Non-FAANG Trajectory:**
-  1. **Stage 1 (NOW — 100% Focus):** Clear **EPAM B1 Software Architect (`SwA`**, discipline `Solution Architecture.Software Architecture`) FIRST (`~₹46–48 LPA` est. fixed — `UNVERIFIED`).
-  2. **Stage 2 (Hop 1 — Unlocks ONLY After Clearing B1):** External Software / Solution / GenAI Architect switch (`₹62–72L` base-case / `₹75–80L` fixed stretch — `UNVERIFIED`) backed by 2 Evident Hands-On GenAI PoCs + Customer SA Workshop mastery.
-  3. **Stage 3 (Hop 2 — 18–24 Months Post-Hop 1):** Principal Architect / Principal Cloud-AI Solutions Architect / Senior EM (`₹90L–1.1 Cr+` fixed / `₹1.4–2.0 Cr` TC — `UNVERIFIED`) & consulting capability.
+- **Current Role & Baseline:** Lead Software Engineer (EPAM Systems — Grade A4, 10+ yrs, Node.js / TypeScript / AWS / DynamoDB | Current Fixed CTC: `₹40 LPA` | **60-Day Official Notice [Early Release Negotiable]** | Holds SAS Self-Paced badge & Anthropic Claude Certified Architect – Associate)
+- **Active External-First 2-Hop Trajectory (Non-FAANG, Zero LeetCode-Hard Marathons):**
+  1. **Hop 1 (NOW — 100% Priority, 2027):** External Software / Cloud-AI Solutions Architect or Architecture-heavy Lead Backend switch (`₹58–68 LPA` realistic / `₹70–75L+` stretch w/ 2+ competing offers or US Remote EOR — `UNVERIFIED`), backed by the **4-Sheet Cheat Kit** + **3 Focused Micro-Demos**.
+  2. **Hop 2 (12–18 Months Post-Hop 1, 2028):** **`₹80–95 LPA+` Fixed** (~₹4.2–5.0L/mo post-tax — `UNVERIFIED`) via Senior/Principal Architect or Global US Remote EOR.
+  3. **EPAM B1 (`SwA`):** **PAUSED IN `DRAFT`** *(same 60d notice as A4, but non-reusable 10–15p NDA-locked SAD + small after-tax raise + Q1 Cox downsizing/billing-cut risk; revisit ONLY if 15–20 real external applications prove recruiters reject strictly over the "Lead SE" vs "Architect" title)*.
 
-## Active Control Files (Clean B1-First Architecture)
-- **Sole Source of Truth (B1 Core + Pass Tests + Awareness Shield):** [MASTER_ARCHITECT_SYLLABUS.md](MASTER_ARCHITECT_SYLLABUS.md)
-- **Top 25 Daily-Use Architect Jargons (Plain-English Cheat Sheet — Read First):** [B1_TOP25_JARGON_CHEATSHEET.md](B1_TOP25_JARGON_CHEATSHEET.md)
+## Active Control Files (Clean External-First Kit + B1 Fallback)
+- **Complete 4-Sheet Plain-English Architect Cheat Kit (Tables Only — Read First):**
+  1. **#1 Top 25 Daily-Use Jargons:** [B1_TOP25_JARGON_CHEATSHEET.md](B1_TOP25_JARGON_CHEATSHEET.md)
+  2. **#2 SOLID, Top 12 Design Patterns & Diagrams (C4/Sequence/State/Deployment):** [DESIGN_PATTERNS_AND_DIAGRAMS_CHEATSHEET.md](DESIGN_PATTERNS_AND_DIAGRAMS_CHEATSHEET.md)
+  3. **#3 Cloud Infra, Distributed Trade-Offs & 2026 AI-Era Code Review:** [CLOUD_INFRA_AND_DISTRIBUTED_CHEATSHEET.md](CLOUD_INFRA_AND_DISTRIBUTED_CHEATSHEET.md)
+  4. **#4 2026 Enterprise GenAI, RAG, LLM Gateway, HITL & CI Evals:** [GENAI_ARCHITECT_2026_CHEATSHEET.md](GENAI_ARCHITECT_2026_CHEATSHEET.md)
+- **Sole Source of Truth (Deep Reference Syllabus):** [MASTER_ARCHITECT_SYLLABUS.md](MASTER_ARCHITECT_SYLLABUS.md)
 - **Self-Paced Readiness-Gated B1 Roadmap (Steps 0–4):** [PLAN_4_MONTH.md](PLAN_4_MONTH.md)
 - **HLD Generation Roadmap, Complete Topic Syllabus (`U1–U10`), 2025–2026 YouTube Study Playlist (Sec 2B) & Post-B1 Video Map (`V0–V10`):** [B1_HLD_ROADMAP_AND_TOPICS.md](B1_HLD_ROADMAP_AND_TOPICS.md)
 - **Workshop Run Sheet, Curveballs & 45m Cox Authorship Playbook:** [B1_CASE_STUDY_PLAYBOOK.md](B1_CASE_STUDY_PLAYBOOK.md)
@@ -27,7 +31,7 @@
 - [ ] Locate **SAS Self-Paced graduate work** file and verify its date falls within EPAM's 2-year window.
 - [ ] Populate [COX_REALITY_CAPTURE_TEMPLATE.md](COX_REALITY_CAPTURE_TEMPLATE.md) strictly from real Cox wiki + live CloudWatch/Grafana dashboards (**AWS + Node/TS + DynamoDB ONLY**; zero Aurora, Fargate, EventBridge, OpenSearch, or ElastiCache).
 
-## Active Gates & Locks
-- **Ready-Before-Applying Law:** Keep EPAM portal request in **`DRAFT`** until Steps 0–3 in [PLAN_4_MONTH.md](PLAN_4_MONTH.md) pass (2 consecutive 100-min mock passes on KB rubric + 45-min real-Cox cross-exam). Click **`SUBMITTED`** only when ready for a panel in 7–10 days.
-- **Stage 2 Unlock Rule:** Opens **ONLY after clearing B1** *(single fallback: if after clicking `SUBMITTED` EPAM confirms an unexpected 2–3+ month queue AND all Steps 0–3 gates are passed, Stage 2 skill-building/PoCs may start in parallel while keeping 1 weekly B1 maintenance mock)*.
-- **Gate G2 (Public Content Freeze — INTACT):** **ALL public content creation** (`@wethinklate`, portfolio redesign, public GitHub PoC repos) remains **FROZEN until after the B1 result**. Speaking practice uses strictly private audio / raw 1-take OBS recordings.
+## Active Gates & Locks (Updated 2026-12-08)
+- **External-First Active Plan:** [CAREER_JUMP_PLAN.md](../../lifeos-hq/01-career/CAREER_JUMP_PLAN.md) (4-week Package & Probe → Recruiter Calls + 1 Real AWS/GenAI PoC → Warm-Up Reps → Tier-A Switch).
+- **B1 Pause Rule:** Keep EPAM B1 portal request in **`DRAFT`** (high non-reusable SAD cost + small after-tax raise + Q1 Cox downsizing risk). Revisit B1 ONLY if 15–20 real external applications prove title-only rejection.
+- **Career Proof Unlocked / Side-Projects Parked:** Resume, LinkedIn, and **1 NDA-safe GitHub AWS + GenAI PoC** are **UNLOCKED immediately** for external interviews. **ThinkLate YouTube & PaisaVault remain parked**; **Off Script** stays strictly as guilt-free decompression. Permanent NDA ban on publishing EPAM KB cases, SAS Mod 4 slides, *Going Green*, or Cox internals.

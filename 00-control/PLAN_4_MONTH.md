@@ -1,7 +1,8 @@
 # EPAM B1 SOFTWARE ARCHITECT — SELF-PACED READINESS-GATED ROADMAP
-> **Owner:** Sarwan Singh (EPAM Grade A4 Lead Software Engineer, 10+ yrs, Node.js / TypeScript / AWS | Current Fixed CTC: `₹40 LPA` | Holds SAS Self-Paced badge & Anthropic Claude Certified Architect – Associate)  
+> **STATUS (2026-12-08): PAUSED IN `DRAFT` (FALLBACK ONLY).** Superseded as active priority by the **External-First Career Plan** in [CAREER_JUMP_PLAN.md](../../lifeos-hq/01-career/CAREER_JUMP_PLAN.md) because EPAM B1 demands heavy non-reusable NDA-locked SAD/diagram prep for a small after-tax raise amid Q1 2027 Cox downsizing risk *(both A4 & B1 carry the same 60-day official notice period)*. Keep this roadmap preserved intact; only un-pause if 15–20 live external applications prove recruiters reject strictly over the "Lead SE" vs "Architect" title.  
+> **Owner:** Sarwan Singh (EPAM Grade A4 Lead Software Engineer, 10+ yrs, Node.js / TypeScript / AWS / DynamoDB | Current Fixed CTC: `₹40 LPA` | **60-Day Official Notice** | Holds SAS Self-Paced badge & Anthropic Claude Certified Architect – Associate)  
 > **Sole Source of Truth:** [MASTER_ARCHITECT_SYLLABUS.md](MASTER_ARCHITECT_SYLLABUS.md)  
-> **Target Track (Stage 1):** EPAM B1 **Software Architect (`SwA`)** — Portal Discipline: `Solution Architecture.Software Architecture`  
+> **Target Track (Paused Fallback):** EPAM B1 **Software Architect (`SwA`)** — Portal Discipline: `Solution Architecture.Software Architecture`  
 > **Operating Mode:** **100% Self-Paced, Readiness-Gated** — zero arbitrary calendar deadlines. Advance ONLY when objective readiness checkboxes pass.
 
 ---
