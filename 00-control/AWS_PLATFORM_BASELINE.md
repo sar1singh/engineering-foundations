@@ -79,7 +79,7 @@ terraform apply tfplan          # CI: plan on PR, apply only after environment a
 
 | Phase | Days | Work | Exit gate |
 |---|---|---|---|
-| 0 Foundation | 0–3 | Root MFA/key cleanup, admin user + MFA, budgets + billing alarm, CloudTrail, OIDC roles, bootstrap state | Identity is non-root; billing alarm exists; no root keys; CI role cannot call `iam:*`/`billing:*` |
+| 0 Foundation | 0–3 | Root MFA/key cleanup, admin user + MFA, budgets + billing alarm, CloudTrail, OIDC roles, bootstrap state (stack in `envs/bootstrap`, Terraform-validated, not yet applied) | Identity is non-root; billing alarm exists; no root keys; CI role cannot call `iam:*`/`billing:*` |
 | 1 Static site | 3–7 | Network, S3 + CloudFront, ACM, DNS, CI deploy | Portfolio live over HTTPS; S3 not public; destroy tested in a scratch state |
 | 2 Directus staging | 8–14 | Staging stack (single-AZ RDS, 1 task, S3, Secrets), synthetic content, admin gated, backup + restore drill | You can log in, publish, and a restored RDS works |
 | 3 Directus production | 15–21 | Multi-AZ RDS, 2 tasks, WAF, retention, cutover, rollback runbook | Prod verified; rollback rehearsed |
