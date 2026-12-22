@@ -2,9 +2,9 @@
 > **Mode:** Self-Paced, Readiness-Gated (Zero Hardcoded Calendar Deadlines) | **Sole Source of Truth:** [MASTER_ARCHITECT_SYLLABUS.md](../MASTER_ARCHITECT_SYLLABUS.md)
 
 ## Strictly Linear Execution Order (2-Hop Non-FAANG Trajectory)
-1. **Stage 1 (NOW — 100% Focus, Self-Paced Readiness-Gated):** Clear **EPAM B1 Software Architect (`SwA`)** (`Solution Architecture.Software Architecture`) FIRST. Keep request in `DRAFT` until Steps 0–3 in [PLAN_4_MONTH.md](../PLAN_4_MONTH.md) pass.
-2. **Stage 2 (Hop 1 — Unlocks ONLY After Clearing B1):** External Software / Solution / GenAI Architect switch (`₹62–72L` base-case / `₹75–80L` fixed stretch — `UNVERIFIED`) + 2 Evident Hands-On GenAI PoCs — see [STAGE2_STAGE3_SCALING.md](../STAGE2_STAGE3_SCALING.md).
-3. **Stage 3 (Hop 2 — 18–24 Months Post-Hop 1 & Gate G2):** Principal Architect / Principal Cloud-AI Solutions Architect / Senior EM (`₹90L–1.1 Cr+` fixed — `UNVERIFIED`), Enterprise AI Governance, consulting, and 100% original non-confidential public authority (`V0 → V10` post-B1 result).
+1. **Stage 1 (NOW — 100% Focus):** External-first switch prep (4 cheat sheets + 3 frozen micro-demos) and the SarwanLabs AWS baseline. **B1 is not a prerequisite** — the promotion request stays in `DRAFT` only as a fallback.
+2. **Stage 2 (Hop 1 — External-First, Not Gated on B1):** External Software / Solution / GenAI Architect switch (`₹62–72L` base-case / `₹75–80L` fixed stretch — `UNVERIFIED`) + 2 Evident Hands-On GenAI PoCs — see [STAGE2_STAGE3_SCALING.md](../STAGE2_STAGE3_SCALING.md).
+3. **Stage 3 (Hop 2 — 18–24 Months Post-Hop 1):** Principal Architect / Principal Cloud-AI Solutions Architect / Senior EM (`₹90L–1.1 Cr+` fixed — `UNVERIFIED`), Enterprise AI Governance, consulting, and 100% original non-confidential public authority (`V0 → V10`). Gate G2 was scrapped 2026-12-22; the NDA ban still applies.
 
 ---
 
@@ -30,7 +30,7 @@
 6. **Leadership, Business, SDLC & People-Dev (`7%`)** — `13-senior-skills` (*Scrum/estimation/delivery, stakeholder pushback, People-Dev evidence log*)
 7. **DDD, Microservices & Cloud Migration (`5%`)** — `06-system-design`, `09-aws` (*Bounded Contexts, ACL, `6 Rs`, Strangler Fig + CDC*)
 
-*(Note: `04-dsa`, Evident GenAI PoCs, and `15-career-assets` [portfolio redesign / public videos] stay locked until after B1 clearance / Gate G2.)*
+*(Note: `04-dsa`, Evident GenAI PoCs, and `15-career-assets` [portfolio redesign / public videos] are unlocked — the B1 clearance / Gate G2 hold was scrapped 2026-12-22; the NDA ban still applies.)*
 
 ---
 
@@ -46,8 +46,8 @@
 - `09-aws` → VPC, IAM, KMS, serverless, FinOps, migration, SAA/SAP tracks
 - `10-security` → OAuth2/OIDC, Keycloak, STRIDE, compliance
 - `11-performance` → sizing math, composite SLA, caching, observability
-- `12-case-studies` → private B1 drills + post-Gate-G2 original public cases
+- `12-case-studies` → private B1 drills + original public cases (B1 gate scrapped 2026-12-22; NDA ban applies)
 - `13-senior-skills` → workshop facilitation, leadership, SDLC, People-Dev
 - `14-interviews` → 100-min mock panels, human mocks & 45-min real-Cox cross-exam
-- `15-career-assets` → resume, portfolio, public videos *(post-Gate G2 only)*
+- `15-career-assets` → resume, portfolio, public videos *(unblocked 2026-12-22 — Gate G2 scrapped; NDA ban still applies)*
 - `16-ai-expansion` → B1 Level 2/5 GenAI + Stage 2 Evident GenAI PoCs + Stage 3 Enterprise AI Governance

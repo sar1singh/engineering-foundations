@@ -13,10 +13,10 @@
 - **Portal Rule (`DRAFT` ≠ `SUBMITTED`):** Keep your EPAM Assessment Portal request strictly in **`DRAFT`** while you complete Steps 0–3 below. Click **`SUBMITTED` ONLY when every Bare-Minimum Pre-Submit Readiness Gate is checked off and you are ready to sit the real panel 7 days later.**
 - **Revert / Rework Risk:** Discipline Head can revert `SUBMITTED` → `DRAFT`; Committee Head can send `ASSIGNED` artifacts back for **`REWORK`**. Pre-validating clean, real artifacts before clicking `SUBMITTED` prevents rework delays.
 - **Strictly Linear Progression (Stage 1 First — Zero Premature Parallel Interviews):**
-  - **Stage 1 (NOW — 100% Focus):** Clear **EPAM B1 Software Architect (`SwA`)** first.
-  - **Stage 2 (Hop 1 External Skills, GenAI PoCs & Switch):** Unlocks **ONLY after clearing B1** — tracked in [STAGE2_STAGE3_SCALING.md](STAGE2_STAGE3_SCALING.md).
+  - **Stage 1 (NOW — 100% Focus):** External-first prep (4 cheat sheets + 3 frozen micro-demos) and the SarwanLabs AWS baseline. B1 stays in `DRAFT` as a fallback only.
+  - **Stage 2 (Hop 1 External Skills, GenAI PoCs & Switch):** Available now on the external-first track — B1 is not a prerequisite — tracked in [STAGE2_STAGE3_SCALING.md](STAGE2_STAGE3_SCALING.md).
   - **Single Queue-Delay Fallback Exception:** ONLY if *after* clicking `SUBMITTED` EPAM confirms an unexpected **2–3+ month queue** AND you have passed all Bare-Minimum B1 Readiness Gates (Steps 0–3), you may begin **Stage 2 skill-building & Evident GenAI PoCs** in parallel while running **1 weekly B1 maintenance mock** so panel sharpness never decays.
-- **Gate G2 (Public Content Lock):** **ALL public content creation** (`@wethinklate` YouTube videos, portfolio redesign, public GitHub PoC repos) remains **FROZEN until after the B1 result**. Speaking practice uses strictly private audio / raw 1-take OBS recordings.
+- **Gate G2 (Public Content Lock) — scrapped 2026-12-22:** the B1-result hold on public content is removed (`@wethinklate` videos, portfolio redesign, public GitHub PoC repos may go public when ready). The NDA ban still applies: no EPAM KB cases, SAS Module 4 content, *Going Green*, or Cox internals. Private raw 1-take OBS recordings remain the default for rehearsal.
 
 ---
 
@@ -96,7 +96,7 @@ Once Steps 0–3 are all checked off:
    - Email max **5 single, non-compound questions** (`PO / CTO / SA`).
    - Prepare your editable Excalidraw canvas with the **Upfront Visible Set** (C4 L1, Deployment/Security-annotated Lean C4 L2, NFR/QA table, 1 Targeted Mini-LLD, 3 ADRs w/ alternates) + **Announced View Menu** ready.
 4. **Post-Session (`≤7` Business Days Feedback via Manager):**
-   - **Cleared B1 `SwA`:** **Stage 2 (Hop 1) AND Gate G2 UNLOCK!** Proceed directly to [STAGE2_STAGE3_SCALING.md](STAGE2_STAGE3_SCALING.md).
+   - **B1 cleared (if you ever pursue it):** Stage 2 is available regardless — external-first is the primary track and Gate G2 was scrapped 2026-12-22. Proceed to [STAGE2_STAGE3_SCALING.md](STAGE2_STAGE3_SCALING.md).
    - **Improvement Plan / Re-Assessment:** Re-assessment is full scope (KB p.9); add an explicit slide in Self-Presentation addressing every feedback item (KB p.3) and close every gap before touching Stage 2.
 
 ---
@@ -112,4 +112,4 @@ Once Steps 0–3 are all checked off:
 | **5. Unexpected 2–3+ Month Queue After Clicking `SUBMITTED`** | Medium | Medium | Trigger the **Single Queue-Delay Fallback**: keep 1 weekly B1 maintenance mock + start Stage 2 skill-building/PoCs only after all Steps 0–3 gates are passed. |
 | **6. Unverified Cox Metrics or Legacy App Data Leaking Into Panel** | High | Critical | `apps/epam-b1-accelerator/` is **QUARANTINED**; pull metrics ONLY from live CloudWatch/Grafana in `COX_REALITY_CAPTURE_TEMPLATE.md`. |
 | **7. Silent Omissions (Hiding Required Views) OR Diagram Bloat** | High | High | Always show C4 L1, Deployment/Security-annotated Lean C4 L2, visible NFR table, 1 Mini-LLD, 3 ADRs + speak the **Announced View Menu** at Minute 14. |
-| **8. Premature Stage 2 / Public Content Distraction or NDA Leak** | Medium | Critical | Keep Stage 2 post-B1 and ALL public content frozen behind **Gate G2**; keep `b1-raw-references/` git-ignored. |
+| **8. Premature Stage 2 / Public Content Distraction or NDA Leak** | Medium | Critical | Stage 2 no longer waits on B1 (external-first is primary) and public content is not B1-gated (Gate G2 scrapped 2026-12-22); keep `b1-raw-references/` git-ignored and respect the NDA ban. |

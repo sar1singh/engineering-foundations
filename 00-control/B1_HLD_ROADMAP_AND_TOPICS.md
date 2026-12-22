@@ -43,7 +43,7 @@ When you receive an ambiguous B1 prompt `48–72h` before the session (or face a
 ## 2B. Verified 2025–2026 YouTube Learning Playlist & Visual Reference Map (Watch to Learn)
 
 > **ANTI-TUTORIAL-HELL CAP:** Watch **max 1–2 short videos (`10–30 min` total)** ONLY for units where you feel weak → **close YouTube immediately** → draw manually in Excalidraw + pass the 4-Hat AI Tutor drill.  
-> **Clear Separation:** This Section `2B` lists **external tutorials & mock interviews to watch for learning**. Section `3` (`V0 → V10`) remains your **post-Gate-G2 public video ideas**, strictly frozen until after your B1 result.
+> **Clear Separation:** This Section `2B` lists **external tutorials & mock interviews to watch for learning**. Section `3` (`V0 → V10`) is your **public video plan** — the B1-result hold was scrapped 2026-12-22 (NDA rules unchanged).
 
 ### Part 1 — Scenario-Based Mock Interviews & Spoken Style Models *(Watch First to Copy How Architects Speak)*
 
@@ -85,8 +85,9 @@ When you receive an ambiguous B1 prompt `48–72h` before the session (or face a
 
 > **HARD EXECUTION & CONFIDENTIALITY GUARDRAIL:**
 > - **Why These 11 Videos (`V0 → V10`) NEVER Change:** Regardless of which real case prompt you get at EPAM (or in any future Software Architect interview), these 11 topics cover **100% of the timeless, real-world Software Architect baseline**. ThinkLate (`digital-lab/03-content-lab/thinklate/`) pulls directly from this exact locked list.
-> - **PRE-GATE G2 (Until B1 Result):** **ZERO public recording, editing, or publishing.** Use this table strictly as a **private audio / raw 1-take OBS self-explanation checklist** (zero wasted editing hours, zero NDA risk).
-> - **POST-B1 RESULT (Gate G2 Open):** Publish `V0 → V10` using **100% original, non-confidential examples** — **ZERO mention of EPAM assessments, ZERO EPAM KB cases, ZERO SAS Module 4 slides, ZERO *"Going Green"*, ZERO Cox Automotive internals.**
+> - **GATE G2 SCRAPPED (2026-12-22):** the B1-result hold on public publishing is removed — `V0 → V10` may be recorded, edited, and published now using **100% original, non-confidential examples**.
+> - **NDA ban stands:** ZERO mention of EPAM assessments, ZERO EPAM KB cases, ZERO SAS Module 4 slides, ZERO *"Going Green"*, ZERO Cox Automotive internals. No B1 drill material may become source material.
+> - Until a take is recorded, the table doubles as a private self-explanation checklist (raw 1-take OBS, local only).
 
 | # | Mapped B1 Unit | NDA-Safe Locked Video Title (`<= 50 chars`) | Core Teaching Angle (100% Evergreen B1 Baseline, Original Public Example) |
 |---:|---|---|---|

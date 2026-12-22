@@ -22,10 +22,10 @@
      4. **1 Targeted Mini-LLD ONLY** for the single hardest domain mechanism (e.g., Order/Re-Quote State Machine).
      5. **1-Page ADR & Assumption Table:** Max 3 core decisions, with **1 alternate solution held ready** per ADR.
    - **Announced View Menu (Speak Aloud at Minute 14 — NEVER Stay Silent):** Explicitly announce: *"I also have detailed **Deployment, Security/STRIDE, Data Schema/Rule-Engine LLD, Cost Estimate, and 6-Month WBS** views ready—which one would you like to drill into first?"*
-3. **Confidentiality & Hard Freeze on Public Content (Gate G2):**
-   - **ALL public content creation** (`@wethinklate` YouTube series, channel relaunch, portfolio redesign, public PoC repos) is **FROZEN until Gate G2 (after B1 result)**.
-   - **Permanent NDA Ban:** Never publish EPAM-internal KB cases, SAS Module 4 content, the *"Going Green"* assessment scenario, or Cox Automotive internals anywhere publicly.
-   - **Speaking Practice Replacement:** Use **private audio / raw 1-take OBS self-explanation** (60–90s `C-I-S-T` answers, `<10m` self-presentation, and `45m` real-Cox cross-exam recordings kept strictly local).
+3. **Confidentiality & Publication Gate (Gate G2 scrapped 2026-12-22):**
+   - **No B1 hold on public content:** the `@wethinklate` YouTube series, channel relaunch, portfolio redesign, and public PoC repos are **not blocked pending a B1 result**. Publish original work as ready.
+   - **Permanent NDA Ban (unchanged):** Never publish EPAM-internal KB cases, SAS Module 4 content, the *"Going Green"* assessment scenario, or Cox Automotive internals anywhere publicly.
+   - **Speaking Practice:** private raw 1-take OBS recordings remain the default for rehearsal; published material must be original and NDA-safe.
 4. **Zero-Assumption & Evidence Discipline:**
    - Ignore all pre-filled green/grey EPAM portal skill ratings. Train every competency to pass its explicit test below.
    - Where any fact, metric, or external policy is not verified from a primary source, label it **`UNVERIFIED`** instead of guessing.

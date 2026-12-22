@@ -17,6 +17,7 @@
 | [00-control/CLOUD_INFRA_AND_DISTRIBUTED_CHEATSHEET.md](00-control/CLOUD_INFRA_AND_DISTRIBUTED_CHEATSHEET.md) | **Cheat Sheet #3:** SQS vs Kafka, Lambda vs ECS vs K8s, SQL vs DynamoDB vs Redis, AWS VPC/KMS/DR, Grafana & **2026 AI-Era Code Review Rubric**. |
 | [00-control/GENAI_ARCHITECT_2026_CHEATSHEET.md](00-control/GENAI_ARCHITECT_2026_CHEATSHEET.md) | **Cheat Sheet #4:** Prompt vs RAG vs Fine-Tuning, Pre-Retrieval ACL RAG, LLM Gateway, HITL Agents, MCP & CI Evals. |
 | [00-control/STAGE2_STAGE3_SCALING.md](00-control/STAGE2_STAGE3_SCALING.md) | External Architect technical pillars, negotiation script (`60-day notice, early release negotiable`), and Hop-2 Principal capabilities. |
+| [00-control/AWS_PLATFORM_BASELINE.md](00-control/AWS_PLATFORM_BASELINE.md) | SarwanLabs AWS baseline: one MFA admin, no Organization, S3 state, static site, Directus on Fargate + RDS, serverless demos, budgets/backups |
 | [00-control/MASTER_ARCHITECT_SYLLABUS.md](00-control/MASTER_ARCHITECT_SYLLABUS.md) | *(Holistic Reference Vault)* Deep syllabus & archived B1 framework (use selectively as reference, do NOT study end-to-end before interviewing). |
 | [00-control/PLAN_4_MONTH.md](00-control/PLAN_4_MONTH.md) | *(PAUSED Fallback)* Archived EPAM B1 readiness roadmap. |
 

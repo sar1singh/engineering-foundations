@@ -1,6 +1,6 @@
-# Personal Portfolio & Domain Redesign Specification (Post-Gate-G2 Only)
+# Personal Portfolio & Domain Redesign Specification
 > **Location:** `engineering-foundations/04-portfolio/`  
-> **Updated:** `2026-11-23` | **Lock Status:** **FROZEN BEHIND GATE G2** (Build/launch ONLY after EPAM B1 assessment result so zero hours are diverted from the 15–20 day B1 sprint.)  
+> **Updated:** `2026-12-22` | **Status:** BUILD UNBLOCKED — **Gate G2 scrapped 2026-12-22**. B1 promotion remains paused in `DRAFT` and is not a prerequisite. Hosting is S3 + CloudFront per [AWS_PLATFORM_BASELINE.md](../00-control/AWS_PLATFORM_BASELINE.md). Domain still TBD.
 > **Owner:** Sarwan Singh | **Aligned Syllabus:** [B1_HLD_ROADMAP_AND_TOPICS.md](../00-control/B1_HLD_ROADMAP_AND_TOPICS.md)
 
 ---
@@ -21,7 +21,7 @@
 ## 3. Site Structure (2 Core Pages + Downloadable Resume)
 
 ### Page 1 — `/` (Personal Architect Profile & Interactive Resume)
-1. **Clean Hero:** Name (`Sarwan Singh`), positioning (*Software Architect · 10+ Years Distributed Backend, AWS & AI Systems*), location (`Delhi NCR / Remote`), **1-Click Download 1-Page A4 PDF Resume**, **LinkedIn**, **GitHub**, **YouTube** *(post-Gate G2)*, and **Contact Email**.
+1. **Clean Hero:** Name (`Sarwan Singh`), positioning (*Software Architect · 10+ Years Distributed Backend, AWS & AI Systems*), location (`Delhi NCR / Remote`), **1-Click Download 1-Page A4 PDF Resume**, **LinkedIn**, **GitHub**, **YouTube**, and **Contact Email**.
 2. **Verified Impact Strip:** Concise, real verified credentials (**EPAM Systems**, **Niyo Solutions**, **MediaAgility**, **Anthropic Claude Certified Architect – Associate**, **EPAM SAS Self-Paced**). Zero invented metrics.
 3. **Core Architectural Focus:** Distributed AWS & Node/TS Architecture · Data & Concurrency Modeling · Cloud Security & Zero-Downtime Delivery · Governed GenAI / RAG Systems.
 4. **Career Timeline (BGV-Clean 2016–Present):** Business Context → Architectural Mechanism → Verified Outcome.

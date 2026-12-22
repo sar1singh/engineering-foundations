@@ -33,5 +33,5 @@
 
 ## Active Gates & Locks (Updated 2026-12-08)
 - **External-First Active Plan:** [CAREER_JUMP_PLAN.md](../../lifeos-hq/01-career/CAREER_JUMP_PLAN.md) (4-week Package & Probe → Recruiter Calls + 1 Real AWS/GenAI PoC → Warm-Up Reps → Tier-A Switch).
-- **B1 Pause Rule:** Keep EPAM B1 portal request in **`DRAFT`** (high non-reusable SAD cost + small after-tax raise + Q1 Cox downsizing risk). Revisit B1 ONLY if 15–20 real external applications prove title-only rejection.
+- **B1 Pause Rule (promotion only):** Keep EPAM B1 portal request in **`DRAFT`** (high non-reusable SAD cost + small after-tax raise + Q1 Cox downsizing risk). Revisit B1 ONLY if 15–20 real external applications prove title-only rejection. **The Gate G2 build/publication gate is scrapped (2026-12-22)** — portfolio, demos, and original public content are unblocked; B1 is no longer a prerequisite.
 - **Career Proof Unlocked / Side-Projects Parked:** Resume, LinkedIn, and **1 NDA-safe GitHub AWS + GenAI PoC** are **UNLOCKED immediately** for external interviews. **ThinkLate YouTube & PaisaVault remain parked**; **Off Script** stays strictly as guilt-free decompression. Permanent NDA ban on publishing EPAM KB cases, SAS Mod 4 slides, *Going Green*, or Cox internals.
