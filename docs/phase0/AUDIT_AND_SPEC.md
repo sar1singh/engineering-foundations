@@ -27,18 +27,20 @@ Method: every claim below was checked against a file in the working tree or via 
 ### 1.1 Repository shape
 
 ```text
-00-control/                     73 tracked files: control docs, cheat sheets, B1/Cox reference vault, STATE.md
+00-control/                     73 tracked files: control docs, cheat sheets, B1/client reference vault, STATE.md
 01-learning/                    empty (notes destination, unused)
 02-practice/dsa/                DSA practice material
 03-projects/EngineeringOS/      Next.js 16 App Router app: curriculum, progress, interview, quality gates
-04-portfolio/lab-hub/           Next.js hub: /work, /learn, /lab, /d/[slug] + two placeholder demo containers
+04-portfolio/sarwanlabs/         Active SarwanLabs portfolio: Next.js static export, 9 page routes, 6 design exercises
 04-portfolio/case-studies/      Case-study content
 04-portfolio/_archive/          legacy static site + archived Astro project (with node_modules/dist)
 04-portfolio/                   PORTFOLIO_REDESIGN_SPEC.md, resume PDF
-apps/internal-track-accelerator/ quarantined Next.js study app (no Cox facts/exports by design)
+apps/internal-track-accelerator  quarantined Next.js study app (no client facts/exports by design)
 apps/bootstrap/                 AWS bootstrap (envs/bootstrap, CDK/Terraform assets per repo)
 99-archive/                     empty
 ```
+
+**Post-correction (2026-12-27):** `04-portfolio/sarwanlabs/` is the active portfolio. `04-portfolio/lab-hub/` was retired and removed from the public tree (secure backup outside the repo); its `/work`, `/learn`, `/lab`, and `/d/[slug]` routes are gone. The map above is the as-of audit snapshot; this paragraph is the verified current state.
 
 Root `package.json` is a stub (`test` → `node ./hello.js`); each app owns its scripts. There is no root workspace or unified test runner.
 
@@ -52,13 +54,15 @@ Root `package.json` is a stub (`test` → `node ./hello.js`); each app owns its 
 - **Quality:** 19 Vitest contracts under `src/lib/quality/`, `npm run test:quality`, full `npm test` (Vitest), Playwright E2E, ESLint, `tsc --noEmit`, route smoke scripts (`smoke:mock`, `smoke:prisma`), `db:verify-target`.
 - **Track:** `src/data/syllabus/solution-architect-track.ts` holds 5 levels, 30 topics, 12 labs with its own ID namespace (`L1-M1`, …) and a progress map of knowledge/practice/implementation/interview dimensions.
 
-### 1.3 Portfolio (`04-portfolio/lab-hub`)
+### 1.3 Portfolio (historical: `04-portfolio/lab-hub`, retired)
 
-Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/learn`, `/lab`, `/d/[slug]`. Content is generated/TS: `content/projects.ts` (project case cards) and `content/learning.ts` (terms/tasks). The former journal feed (`content/DAILY_JOURNAL.md`, copied from `lifeos-hq`) was removed in the scrub commit; see `SCRUB_LOG.md`. `demos/` holds two placeholder static containers (booking, outbox) served on separate ports via `compose.yaml`.
+Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/learn`, `/lab`, `/d/[slug]`. Content is generated/TS: `content/projects.ts` (project case cards) and `content/learning.ts` (terms/tasks). The former journal feed (`content/DAILY_JOURNAL.md`, copied from private `lifeos-hq`) was removed in the scrub commit; see `SCRUB_LOG.md`. `demos/` holds two placeholder static containers (booking, outbox) served on separate ports via `compose.yaml`.
+
+**Active replacement:** `04-portfolio/sarwanlabs/` is a Next.js App Router static export with routes `/`, `/about`, `/experience`, `/projects`, `/projects/[slug]` (6 exercises), `/architecture`, `/writing`, `/resume`, `/contact`. See `PORTFOLIO_REDESIGN_SPEC.md`.
 
 ### 1.4 Other apps
 
-`apps/internal-track-accelerator` is a standalone Next.js study app (artifact builder, exam, HLD simulator, jargon, mock panel, roadmap) with data modules including `coxAutoSADData.ts`. It is quarantined: intended for private use only, no public facts or exports.
+`apps/internal-track-accelerator` is a standalone Next.js study app (artifact builder, exam, HLD simulator, jargon, mock panel, roadmap) with data modules including a SAD fixture. It is quarantined: intended for private use only, no public facts or exports.
 
 ---
 
@@ -105,11 +109,11 @@ Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/
 - The repository is **PUBLIC** (`gh repo view` → `visibility: PUBLIC`).
 - `00-control/` had **73 tracked files** containing employer/client-specific material at audit time; 12 were removed in the scrub (see `SCRUB_LOG.md`).
 - `04-portfolio/lab-hub/content/DAILY_JOURNAL.md` was copied from private `lifeos-hq` notes and was tracked in the public repo. **Removed 2026-12-27** (local copy retained outside the repo); see `SCRUB_LOG.md`.
-- `apps/internal-track-accelerator/src/data/*.ts` contained Cox/SAD-style content (including `coxAutoSADData.ts`). **Removed 2026-12-27** (local copy retained outside the repo); see `SCRUB_LOG.md`.
+- `apps/internal-track-accelerator/src/data/*.ts` contained client/SAD-style content (including a SAD fixture module). **Removed 2026-12-27** (local copy retained outside the repo); see `SCRUB_LOG.md`.
 - `04-portfolio/_archive/legacy-static/` contained employer/client names across its bio and project entries. **Removed 2026-12-27** (local copy retained outside the repo).
 - `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md` named former employers and a compensation/hosting plan; redacted 2026-12-27.
 - Root `README.md` contained target compensation figures; redacted 2026-12-27.
-- `00-control/b1-raw-references/` exists locally but is **not tracked** (`git ls-files` returns nothing), so it is not published.
+- The raw reference folder was moved outside the repository on 2026-12-27 (untracked and git-ignored before the move); it is not published.
 - `04-portfolio/_archive/sarwanlabs-astro-decap` includes a private-notes-oriented Astro project and build output; `NDA_GUARDRAILS.md` correctly states the public-repo risk.
 
 **Constraint:** history is public and must not be rewritten or force-pushed. Removing files now does not remove them from history. This is a disclosure decision for the founder, not a coding task.
@@ -119,7 +123,7 @@ Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/
 1. Stop adding employer/client-specific content to this public repo; move private working material to a private repo (`lifeos-hq` already exists for that).
 2. Scrub the working tree of the items above where they are not needed, keeping a short, non-identifying record of what was removed and why.
 3. Decide repository visibility deliberately. If it must stay public, accept the historical exposure and keep all future content NDA-safe; if it can change, that is a founder decision with public-portfolio consequences.
-4. Add a pre-commit/CI guard that fails on `Cox`, `EPAM`, `Going Green`, `b1-raw-references`, compensation figures, and `.env`-like patterns in tracked content.
+4. Add a pre-commit/CI guard that fails on the configured confidential terms (former employer/client names, the former client initiative, raw reference folders, compensation figures, and `.env`-like patterns) in tracked content.
 5. Do not commit the archived Astro project's `node_modules`/`dist`; treat `_archive` as read-only history.
 
 ---
@@ -172,7 +176,7 @@ Rules: one phase per PR where possible; no deployment/domain/VPS without explici
 
 - [ ] `04-portfolio` prototype builds: `npm run build` succeeds (or the chosen app's equivalent).
 - [ ] `/` renders locally with the editorial layout; `/projects` and one project detail render; responsive check at mobile and desktop widths.
-- [ ] No confidential strings in the prototype: search for `Cox`, `EPAM`, `Going Green`, compensation figures, and `b1-raw-references`.
+- [ ] No confidential strings in the prototype: search for the configured confidential terms, compensation figures, and raw reference folders.
 - [ ] No `node_modules`/`dist`/`.next` committed; archive content excluded from the prototype.
 - [ ] This document updated with decisions: repository visibility position, content-scrub list, and any deferred items.
 - [ ] Tests/quality gates run on the changed app and results recorded honestly (including pre-existing failures).

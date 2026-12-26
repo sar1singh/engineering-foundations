@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "../../../lib/content";
+import { getAllSlugs, getProject } from "../../../lib/content";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return getAllSlugs().map((slug) => ({ slug }));
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const project = getProject(slug);
   if (!project) notFound();
 
   return (
@@ -16,12 +16,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="hero">
         <div className="wrap">
           <p className="index">
-            <Link href="/projects">Work</Link> / {project.type}
+            <Link href="/projects">Work</Link> / {project.evidence}
           </p>
           <h1>{project.title}</h1>
           <p className="lede">{project.summary}</p>
           <p className="index">
-            {project.year} · {project.stack.join(" · ")}
+            {project.year} · {project.stack.join(" · ")} · {project.evidence}
           </p>
         </div>
       </section>
@@ -41,9 +41,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
 
+          <div className="evidence">
+            <strong>{project.evidence}</strong>
+            <p>{project.evidenceNote}</p>
+            <p className="evidence-provenance">{project.provenance}</p>
+          </div>
+
           <div style={{ marginTop: 48 }}>
-            <p className="index">Outcomes</p>
-            <h2>What the work produced</h2>
+            <p className="index">Design choices</p>
+            <h2>What the exercise covers</h2>
             <ul className="stack" style={{ marginTop: 16 }}>
               {project.outcomes.map((outcome) => (
                 <li key={outcome}>{outcome}</li>

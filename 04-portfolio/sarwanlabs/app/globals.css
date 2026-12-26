@@ -295,6 +295,31 @@ p:last-child { margin-bottom: 0; }
   color: var(--muted);
 }
 
+.evidence {
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--paper-2);
+  padding: 20px;
+}
+
+.evidence strong {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.evidence p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.evidence-provenance {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
 .placeholder {
   border: 1px dashed var(--line);
   padding: 32px;

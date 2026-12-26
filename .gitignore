@@ -4,7 +4,7 @@ node_modules/
 .DS_Store
 *.log
 
-# Private EPAM internal B1 raw references (KB PDFs, exam emails, NDA docs — keep strictly local)
+# Private B1 raw references (KB PDFs, exam emails, NDA docs — keep strictly local)
 00-control/b1-raw-references/
 
 # Terraform

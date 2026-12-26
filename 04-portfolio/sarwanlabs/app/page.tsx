@@ -39,7 +39,7 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="kicker">SarwanLabs — software architect</p>
+            <p className="kicker">Sarwan Singh · Software architect</p>
             <h1>Systems I design, build, and can defend under questioning.</h1>
             <p className="lede">
               I work on distributed backend platforms: API contracts, event-driven integration,
@@ -73,7 +73,7 @@ export default function Home() {
               <Link className="row" key={project.slug} href={`/projects/${project.slug}`}>
                 <span className="idx">{String(index + 1).padStart(2, "0")}</span>
                 <span className="title">{project.title}</span>
-                <span className="meta">{project.type} · {project.year}</span>
+                <span className="meta">Design exercise · {project.year}</span>
                 <span className="arr">→</span>
               </Link>
             ))}

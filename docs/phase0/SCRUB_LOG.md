@@ -21,7 +21,7 @@ Local copies were moved (not deleted) to:
 | `00-control/B1_ARCHITECT_ASSESSMENT_BLUEPRINT.md` | Internal assessment blueprint |
 | `00-control/B1_HLD_ROADMAP_AND_TOPICS.md` | Internal-track roadmap and client scenario content |
 | `00-control/B1_TOP25_JARGON_CHEATSHEET.md` | Internal-track branded sheet; generic content superseded by the three generic cheatsheets |
-| `00-control/COX_REALITY_CAPTURE_TEMPLATE.md` | Client-metric capture template |
+| `00-control/<client>_REALITY_CAPTURE_TEMPLATE.md` | Client-metric capture template |
 | `00-control/GOING_GREEN_RESOLVED_REFERENCE.md` | Internal assessment scenario reference |
 | `00-control/MASTER_ARCHITECT_SYLLABUS.md` | Reference vault containing client baselines and internal framework |
 | `00-control/PLAN_4_MONTH.md` | Paused internal-track roadmap with compensation details |
@@ -29,7 +29,7 @@ Local copies were moved (not deleted) to:
 | `00-control/STATE.md` | Live status containing internal/compensation detail |
 | `00-control/master-roadmap/MASTER_INDEX.md` | Index of the removed documents |
 | `04-portfolio/lab-hub/content/DAILY_JOURNAL.md` | Private journal copied from `lifeos-hq` |
-| `apps/internal-track-accelerator/` | Quarantined study app containing Cox/SAD-style content; not needed by the public portfolio or EngineeringOS |
+| `apps/internal-track-accelerator/` | Quarantined study app containing client/SAD-style content; not needed by the public portfolio or EngineeringOS |
 | `04-portfolio/_archive/legacy-static/` | Old portfolio archive with employer/client names in its bio and project entries |
 
 ## Redacted (file kept)
@@ -48,7 +48,7 @@ Local copies were moved (not deleted) to:
 
 ## Verification
 
-- `git grep` for `Cox`, `EPAM`, `Going Green`, `Niyo`, `MediaAgility`, `b1-raw-references` across tracked public paths: expected zero outside `docs/phase0/AUDIT_AND_SPEC.md` (which records the finding) and `00-control/` leftovers.
+- `git grep` for the configured confidential terms across tracked public paths: expected zero. The audit/spec and scrub log record the finding without names; the raw reference folder is untracked, git-ignored, and kept outside the repository.
 - A CI/pre-commit guard now blocks new matches in `04-portfolio`, `apps`, `03-projects/EngineeringOS/src`, and `README.md`.
 
 ## What this does not do

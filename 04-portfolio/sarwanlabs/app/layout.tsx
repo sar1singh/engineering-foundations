@@ -9,9 +9,9 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "SarwanLabs — Software Architecture",
+  title: "Sarwan Singh — SarwanLabs",
   description:
-    "Case studies, engineering notes, and architecture write-ups from a software architect working on distributed backend systems.",
+    "Sarwan Singh: software architect working on distributed backend systems, AWS, and governed GenAI. Case studies, design exercises, and engineering notes.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
