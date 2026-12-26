@@ -1,5 +1,5 @@
 # ARCHITECT CHEAT SHEET #3 — CLOUD INFRA, DISTRIBUTED SYSTEMS & AI-ERA CODE REVIEW
-> **Format:** Plain-English trade-off tables for ₹60–90 LPA Architect & Lead Backend loops (zero long articles).
+> **Format:** Plain-English trade-off tables for Architect & Lead Backend loops (zero long articles).
 
 ---
 
