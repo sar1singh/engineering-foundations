@@ -10,9 +10,9 @@
 
 The user asked to push the pre-existing `04-portfolio` changes to `main` and create a fresh branch for the ZIP work.
 
-- `04-portfolio/index.html` deletion, `04-portfolio/_archive/legacy-static/`, and `04-portfolio/lab-hub/` were inspected and committed as `d32cc3b` and pushed to `main`.
-- `04-portfolio/_archive/sarwanlabs-astro-decap` is a nested git repository; it was deliberately left out of the commit and remains untracked (a gitlink would not carry its contents).
-- Branch `curriculum/solution-architect-track` was created from `main` @ `d32cc3b`.
+- `04-portfolio/index.html` deletion, `04-portfolio/_archive/legacy-static/`, and `04-portfolio/lab-hub/` were inspected and committed as `d32cc3b`.
+- Correction: the first attempt to push `main` was a no-op because work was still on `recovery/solution-architect-curriculum`, so `main` remained at `8e614ea`. The commit was then pushed explicitly with `git push origin d32cc3b:main` (fast-forward, no force). `main` is now `d32cc3b`; the nested `sarwanlabs-astro-decap` repo remains untracked.
+- Branch `curriculum/solution-architect-track` was created from `d32cc3b`, so the PR diff is curriculum-only after the main sync.
 
 ## Phase 1 — Repository audit (completed)
 
