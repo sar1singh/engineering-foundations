@@ -160,12 +160,12 @@ Format:
 ---
 
 ## 2026-11-24 (Final Career Architecture Lock: Self-Paced Readiness-Gated B1 + 2-Hop Non-FAANG `₹75–80L → ₹1Cr+` Fixed Roadmap + 2 Evident GenAI PoCs)
-- **Focus:** Completed full second-model re-audit remediation (`R1–R12`), quarantined legacy `apps/epam-b1-accelerator/`, and applied the 3 finalized structural upgrades across all control files.
+- **Focus:** Completed full second-model re-audit remediation (`R1–R12`), quarantined legacy `apps/internal-track-accelerator/`, and applied the 3 finalized structural upgrades across all control files.
 - **Locked Operating Laws:**
   1. **Self-Paced, Readiness-Gated B1 (`PLAN_4_MONTH.md`):** Stripped ALL hardcoded calendar dates/sprint deadlines from B1 control docs. Enforced the **Ready-Before-Applying Law** (keep portal request in `DRAFT` until Steps 0–3 pass: real Cox/SAS pack + B2–B7 pass tests + 45m real-Cox cross-exam + 2 consecutive 100m mock passes on the 5-dimension KB rubric with zero P0 auto-fails; click `SUBMITTED` only when ready for a 7–10 day scheduling window, plus 1–2 human mocks in Step 4).
   2. **2-Hop Non-FAANG Trajectory (`STAGE2_STAGE3_SCALING.md` & `CAREER_JUMP_PLAN.md`):** Baseline `₹40L` fixed → Hop 0 EPAM B1 (`~₹46–48L` est., `UNVERIFIED`) → Hop 1 post-B1 external switch (**`₹75–80L` Fixed stretch** / `₹62–72L` base-case / `₹55–60L` floor, `UNVERIFIED`), elevating **Cloud/Data/AI Vendor Senior SAs (AWS L6 SA, Databricks, Snowflake, Confluent, MongoDB, Cloudflare, Elastic, Postman) & Remote US Staff-Architects** as Primary Pillar 1 alongside Tier-A/Tier-B GCCs + Customer SA Workshop pitching (Pillar 7) + AWS SAA/optional SAP cert → Hop 2 Principal Architect / Principal Cloud-AI SA / Senior EM (`₹90L–1.1 Cr+` fixed / `₹1.4–2.0 Cr` TC, `UNVERIFIED`) + Stage 3 Enterprise AI Governance.
   3. **Evident Hands-On GenAI PoCs (Post-B1 Only):** Confirmed zero coding PoC required before B1 submission (`B5` = 2 timed 5-min whiteboard drills); added **2 mandatory live-runnable Stage 2 Evident GenAI PoCs** (PoC #1 Governed Enterprise RAG + Automated CI Eval Harness; PoC #2 Guardrailed Agentic State Machine + Tool Governance + modular MCP adapter) with ADR + threat model + real measured benchmark report.
-  4. **Protections Intact:** `apps/epam-b1-accelerator/` quarantined (export disabled, fake Cox data purged); **Gate G2** public-content freeze intact until after B1 result.
+  4. **Protections Intact:** `apps/internal-track-accelerator/` quarantined (export disabled, fake Cox data purged); **Gate G2** public-content freeze intact until after B1 result.
 
 ---
 

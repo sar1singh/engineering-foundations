@@ -22,7 +22,7 @@
 - **Post-B1 Stage 2 (Hop 1 + 2 Evident GenAI PoCs) & Stage 3 (Hop 2) Scaling Plan:** [STAGE2_STAGE3_SCALING.md](STAGE2_STAGE3_SCALING.md)
 - **4-Hat Fresh-Chat Mentorship Prompt:** [B1_MASTER_EXECUTION_PROMPT.md](B1_MASTER_EXECUTION_PROMPT.md)
 - **Private Raw Reference Vault (Git-Ignored):** [b1-raw-references/README.md](b1-raw-references/README.md)
-- **QUARANTINED Legacy Study App (`apps/epam-b1-accelerator/`):** **DO NOT USE FOR COX AUTOMOTIVE FACTS OR SAD EXPORT.** Fake Cox data has been purged/quarantined and export disabled; rebuild real Cox facts strictly via [COX_REALITY_CAPTURE_TEMPLATE.md](COX_REALITY_CAPTURE_TEMPLATE.md).
+- **QUARANTINED Legacy Study App (`apps/internal-track-accelerator/`):** **DO NOT USE FOR COX AUTOMOTIVE FACTS OR SAD EXPORT.** Fake Cox data has been purged/quarantined and export disabled; rebuild real Cox facts strictly via [COX_REALITY_CAPTURE_TEMPLATE.md](COX_REALITY_CAPTURE_TEMPLATE.md).
 - *(Retired Legacy Blueprint:* [B1_ARCHITECT_ASSESSMENT_BLUEPRINT.md](B1_ARCHITECT_ASSESSMENT_BLUEPRINT.md) — deprecated stub)*
 
 ## Step 0 Immediate Grounding Checks (Before Advancing)
