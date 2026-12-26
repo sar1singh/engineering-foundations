@@ -43,6 +43,7 @@ Local copies were moved (not deleted) to:
 | `00-control/CLOUD_INFRA_AND_DISTRIBUTED_CHEATSHEET.md` | Removed salary range from the header |
 | `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md` | Removed employer names from the credentials line; removed links to deleted docs; anonymized the NDA ban |
 | `04-portfolio/lab-hub/README.md` | Removed the private-journal source note |
+| `04-portfolio/lab-hub/` (application) | Retired 2026-12-27 to a secure backup outside the public repo; replaced by `04-portfolio/sarwanlabs/` (no confidential content) |
 | `docs/phase0/AUDIT_AND_SPEC.md` | Updated portfolio inventory to reflect the journal removal |
 
 ## Verification

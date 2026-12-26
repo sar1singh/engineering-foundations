@@ -18,7 +18,7 @@ Method: every claim below was checked against a file in the working tree or via 
 | "Eleven topic IDs do not map to the canonical Master Syllabus." | Partially wrong. 10 of the 11 proposed IDs have zero references outside the track/mapping docs. `security-architecture-review` already exists canonically as `topic-security-architecture-review` (`src/data/founder-beta/master-topics.ts`, `capabilities.ts`, `daily-missions.ts`, `interview-tracks.ts`, `runtime-fetch-preview/page.tsx`). | Treat as one reuse + ten mapping decisions, not eleven additions. |
 | "`/today` needs to become aware of the canonical learning track." | `/today` exists (`src/app/today/page.tsx`) but is a static cockpit built from `src/data/founder-success-experience.ts`: hardcoded "90 min", a mock interview score, and a fixed lesson link (`/syllabus/graph-bfs`). It reads no progress, roadmap, or track data. | Real work, but the fix is a data/selector change, not a new page. |
 | "Some labs need structured application-level content." | Partially unverified. Lab completion is a boolean in localStorage with no structured evidence record; I did not audit every lab's lesson/assessment content. | Scope phase 4/5 work to lab evidence models first, then content gaps per lab. |
-| Portfolio is missing. | It exists as `04-portfolio/lab-hub` (Next.js, routes `/work`, `/work/[slug]`, `/learn`, `/lab`, `/d/[slug]`) plus `04-portfolio/case-studies` and a resume PDF. It is a lab/content hub with a journal feed, not the editorial SarwanLabs site described in the brief. | Reuse the app skeleton and content pipeline; redesign the information architecture and visual layer. |
+| Portfolio is missing. | It exists as `04-portfolio/lab-hub` (Next.js, routes `/work`, `/work/[slug]`, `/learn`, `/lab`, `/d/[slug]`) plus `04-portfolio/case-studies` and a resume PDF. It is a lab/content hub with a journal feed, not the editorial SarwanLabs site described in the brief. | **Superseded 2026-12-27:** build `04-portfolio/sarwanlabs/` fresh; do not reuse the lab-hub skeleton, architecture, or UI. |
 
 ---
 
@@ -87,7 +87,8 @@ Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/
 
 ## 4. Portfolio inventory
 
-- `04-portfolio/lab-hub`: working Next.js hub; `/work` and `/work/[slug]` render `content/projects.ts`; `/learn` renders `content/learning.ts`; `/lab` and `/d/[slug]` are demo shells. README documents ports 3000/3001/3002 and a Docker Compose setup; demos are placeholder nginx static pages.
+- `04-portfolio/lab-hub`: working Next.js hub; `/work` and `/work/[slug]` render `content/projects.ts`; `/learn` renders `content/learning.ts`; `/lab` and `/d/[slug]` are demo shells. README documents ports 3000/3001/3002 and a Docker Compose setup; demos are placeholder nginx static pages. **Retired 2026-12-27** — moved outside the public repo to a secure backup.
+- `04-portfolio/sarwanlabs/`: new static-first SarwanLabs portfolio (Next.js App Router, 8 routes, 6 projects), built 2026-12-27 with no lab-hub code or design carryover.
 - `04-portfolio/case-studies`: case-study content (inventory not exhaustively enumerated in this pass).
 - `04-portfolio/_archive/legacy-static`: old single-page site (`index.html`, `data.js`, `app.js`, `admin.html`).
 - `04-portfolio/_archive/sarwanlabs-astro-decap`: full Astro project (including `dist/`, `node_modules/`, `NDA_GUARDRAILS.md`, deploy plan). Generated/build output should not be carried forward.
@@ -170,7 +171,7 @@ Rules: one phase per PR where possible; no deployment/domain/VPS without explici
 **Milestone:** a locally viewable SarwanLabs portfolio prototype + this verified specification.
 
 - [ ] `04-portfolio` prototype builds: `npm run build` succeeds (or the chosen app's equivalent).
-- [ ] `/` renders locally with the editorial layout; `/work` and one case study render; responsive check at mobile and desktop widths.
+- [ ] `/` renders locally with the editorial layout; `/projects` and one project detail render; responsive check at mobile and desktop widths.
 - [ ] No confidential strings in the prototype: search for `Cox`, `EPAM`, `Going Green`, compensation figures, and `b1-raw-references`.
 - [ ] No `node_modules`/`dist`/`.next` committed; archive content excluded from the prototype.
 - [ ] This document updated with decisions: repository visibility position, content-scrub list, and any deferred items.
@@ -178,3 +179,11 @@ Rules: one phase per PR where possible; no deployment/domain/VPS without explici
 - [ ] Branch, commit, and PR opened; not merged; no changes to `main` beyond the merge.
 
 **Not in this milestone:** the full nine phases, PWA, calendar/Telegram integrations, database migrations, or deployment.
+
+---
+
+## 10. Post-correction addendum (2026-12-27)
+
+The portfolio direction was corrected: `lab-hub` must not be reused or extended. The SarwanLabs build is fresh at `04-portfolio/sarwanlabs/` with its own design system, information architecture, and page set (home, about, experience, projects, architecture, writing, resume, contact). `lab-hub` was retired and moved outside the public repository to a secure backup. Sections 1.3 and 4 describe the pre-correction state; the "reuse the app skeleton" consequence is withdrawn.
+
+Verification at build time: `npm run build` passes (17 routes), all routes return 200, no horizontal overflow at 1280/390, no broken images, all tap targets ≥44px, and no confidential strings in the new app. The prototype is static-first (no database); dynamic behavior is deferred.
