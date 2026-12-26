@@ -11,7 +11,7 @@ docker compose up -d --build
 - Outbox demo: http://localhost:3002
 
 Hub routes: `/work`, `/work/[slug]`, `/learn`, `/lab`, `/d/[slug]`.
-Learning notes are read from `content/DAILY_JOURNAL.md` (copied from lifeos-hq).
+Learning notes live in `content/learning.ts`; project content in `content/projects.ts`.
 
 ## Notes
 - Demos are placeholders (nginx static pages) until the real apps are containerized.

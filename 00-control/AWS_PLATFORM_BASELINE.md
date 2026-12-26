@@ -10,8 +10,8 @@
 | 2 | No AWS Organizations, no IAM Identity Center | Minimal bootstrap. Add Identity Center only when a second human or second account appears |
 | 3 | Root: MFA, no access keys, break-glass only | Billing / account closure / recovery |
 | 4 | CI + Terraform = GitHub Actions OIDC → per-env IAM role, **no static keys** | No long-lived secrets in GitHub or in chat |
-| 5 | **B1 Gate G2 scrapped 2026-12-22** — portfolio and demo build are unblocked | B1 promotion stays paused in `DRAFT` and is **not** a prerequisite |
-| 6 | NDA ban unchanged | Zero EPAM KB cases, zero SAS Mod 4 slides, zero *Going Green*, zero Cox internals — in public repos, videos, and the portfolio |
+| 5 | Portfolio build status | Build is unblocked; no internal-track prerequisite. |
+| 6 | NDA ban unchanged | No employer, client, or internal-assessment material in public repos, videos, or the portfolio |
 | 7 | App Runner is **not** an option | Stopped onboarding new customers 2026-04-30; use ECS Fargate (or ECS Express Mode) |
 
 Tradeoff accepted and documented: one human with `AdministratorAccess` is pragmatic for a solo account. Compensating controls: MFA, no access key, that identity never used by CI, CloudTrail on, and separate least-privilege roles for every automated path.

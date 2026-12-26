@@ -1,5 +1,5 @@
 # ARCHITECT CHEAT SHEET #2 — SOLID, DESIGN PATTERNS & ARCHITECTURE DIAGRAMS
-> **Format:** Plain-English 1-page reference tables (zero long articles). Pair with [B1_TOP25_JARGON_CHEATSHEET.md](B1_TOP25_JARGON_CHEATSHEET.md).
+> **Format:** Plain-English 1-page reference tables (zero long articles). Pair with the GenAI and Cloud cheatsheets.
 
 ---
 

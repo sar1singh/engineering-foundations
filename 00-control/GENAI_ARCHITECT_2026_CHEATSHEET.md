@@ -1,5 +1,5 @@
 # ARCHITECT CHEAT SHEET #4 — 2026 ENTERPRISE GENAI & LLMOPS ARCHITECTURE
-> **Format:** Plain-English decision tables for ₹65–90 LPA AI/Cloud Solutions Architect & Lead Backend loops.
+> **Format:** Plain-English decision tables for AI/Cloud Solutions Architect and Lead Backend loops.
 
 ---
 

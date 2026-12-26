@@ -54,7 +54,7 @@ Root `package.json` is a stub (`test` → `node ./hello.js`); each app owns its 
 
 ### 1.3 Portfolio (`04-portfolio/lab-hub`)
 
-Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/learn`, `/lab`, `/d/[slug]`. Content is generated/TS: `content/projects.ts` (project case cards), `content/learning.ts` (terms/tasks), `content/DAILY_JOURNAL.md` (journal feed, copied from `lifeos-hq`). `demos/` holds two placeholder static containers (booking, outbox) served on separate ports via `compose.yaml`.
+Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/learn`, `/lab`, `/d/[slug]`. Content is generated/TS: `content/projects.ts` (project case cards) and `content/learning.ts` (terms/tasks). The former journal feed (`content/DAILY_JOURNAL.md`, copied from `lifeos-hq`) was removed in the scrub commit; see `SCRUB_LOG.md`. `demos/` holds two placeholder static containers (booking, outbox) served on separate ports via `compose.yaml`.
 
 ### 1.4 Other apps
 
@@ -102,11 +102,12 @@ Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/
 **Facts:**
 
 - The repository is **PUBLIC** (`gh repo view` → `visibility: PUBLIC`).
-- `00-control/` has **73 tracked files** containing employer/client-specific material, including `B1_MASTER_EXECUTION_PROMPT.md`, `B1_CASE_STUDY_PLAYBOOK.md`, `COX_REALITY_CAPTURE_TEMPLATE.md`, `GOING_GREEN_RESOLVED_REFERENCE.md`, `MASTER_ARCHITECT_SYLLABUS.md`, `PLAN_4_MONTH.md`, `STATE.md`, and master-roadmap files.
-- `04-portfolio/lab-hub/content/DAILY_JOURNAL.md` is copied from private `lifeos-hq` notes and is tracked in the public repo.
-- `apps/internal-track-accelerator/src/data/*.ts` contains Cox/SAD-style content (including `coxAutoSADData.ts`).
-- `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md` names former employers and a compensation/hosting plan.
-- Root `README.md` contains target compensation figures and a fallback-track description.
+- `00-control/` had **73 tracked files** containing employer/client-specific material at audit time; 12 were removed in the scrub (see `SCRUB_LOG.md`).
+- `04-portfolio/lab-hub/content/DAILY_JOURNAL.md` was copied from private `lifeos-hq` notes and was tracked in the public repo. **Removed 2026-12-27** (local copy retained outside the repo); see `SCRUB_LOG.md`.
+- `apps/internal-track-accelerator/src/data/*.ts` contained Cox/SAD-style content (including `coxAutoSADData.ts`). **Removed 2026-12-27** (local copy retained outside the repo); see `SCRUB_LOG.md`.
+- `04-portfolio/_archive/legacy-static/` contained employer/client names across its bio and project entries. **Removed 2026-12-27** (local copy retained outside the repo).
+- `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md` named former employers and a compensation/hosting plan; redacted 2026-12-27.
+- Root `README.md` contained target compensation figures; redacted 2026-12-27.
 - `00-control/b1-raw-references/` exists locally but is **not tracked** (`git ls-files` returns nothing), so it is not published.
 - `04-portfolio/_archive/sarwanlabs-astro-decap` includes a private-notes-oriented Astro project and build output; `NDA_GUARDRAILS.md` correctly states the public-repo risk.
 

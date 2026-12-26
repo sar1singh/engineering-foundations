@@ -126,7 +126,7 @@ export const projects: Project[] = [
     "slug": "automotive-digital-retail"
   },
   {
-    "title": "NiyoMoney & NiyoX Wealth Platform",
+    "title": "Wealth Platform: Microservices and Event-Driven Core",
     "summary": "Mutual fund microservices for SIP, lump-sum, redemptions, and goal portfolios, plus Morningstar NAV/rating cron pipelines and the Invest-the-Change event flow.",
     "demo_type": "case-study",
     "status": "published",
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     ],
     "nda_safe": true,
     "client_name": "",
-    "slug": "niyo-money-niyox"
+    "slug": "wealth-platform-microservices"
   },
   {
     "title": "University Fee & Merchant Payments Platform",
