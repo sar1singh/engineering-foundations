@@ -55,6 +55,7 @@ const navGroups = [
       { label: "Courses", href: "/courses", icon: GraduationCap },
       { label: "Blueprint Graph", href: "/graph", icon: GitBranch },
       { label: "Syllabus", href: "/syllabus", icon: Library },
+      { label: "SA Track", href: "/architect-track", icon: GitBranch },
       { label: "Topic Studio", href: "/topics/closures", icon: Brain }
     ]
   },

@@ -5,6 +5,7 @@ const mobileNavItems = [
   { label: "Today", href: "/today" },
   { label: "Founder Beta", href: "/founder-beta" },
   { label: "Roadmap", href: "/graph" },
+  { label: "SA Track", href: "/architect-track" },
   { label: "Focus", href: "/courses" },
   { label: "Practice", href: "/practice/implement-counter-with-closure" },
   { label: "Profile", href: "/profile" }

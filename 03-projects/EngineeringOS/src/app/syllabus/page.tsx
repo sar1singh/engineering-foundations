@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Compass, Filter, GraduationCap, ListTree, Search } from "lucide-react";
+import { ArrowRight, Compass, Filter, GraduationCap, ListTree, Search } from "lucide-react";
 import { guidedCourses } from "@/data/guided-courses";
 import { practiceTasks } from "@/data/practice-tasks";
 import { linearLearningRoadmap } from "@/data/syllabus/linear-learning-roadmap";
@@ -136,6 +136,23 @@ export default async function SyllabusPage({ searchParams }: SyllabusPageProps) 
           </Link>
         </div>
       </div>
+      <section className="eo-glow-card p-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">Opt-in track</p>
+            <h2 className="mt-1 text-xl font-semibold">Solution Architect Track</h2>
+            <p className="mt-1 max-w-3xl text-sm text-[var(--muted)]">
+              Five levels from foundations to enterprise architecture, 12 AWS labs, a seven-day start plan, and a
+              prerequisite-aware “start here today” recommendation. This is separate from the default roadmap and does
+              not change the filters or topics on this page.
+            </p>
+          </div>
+          <Link className="eo-primary-action inline-flex items-center gap-2 px-4 py-2.5 text-sm" href="/architect-track">
+            Open the track
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
       <section className="eo-card p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -304,6 +321,11 @@ export default async function SyllabusPage({ searchParams }: SyllabusPageProps) 
             <summary className="cursor-pointer font-semibold">{selectedRole.title} stage overview</summary>
             <h3 className="font-semibold">{selectedRole.title}</h3>
             <p className="mt-1 text-sm text-[var(--muted)]">{selectedRole.outcome}</p>
+            {selectedRole.slug === "solution-architect" ? (
+              <Link className="mt-3 inline-flex text-sm font-semibold text-teal-700 hover:underline" href="/architect-track">
+                Open the five-level Solution Architect track <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" />
+              </Link>
+            ) : null}
             <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               {selectedRole.focus.map((focus) => (
                 <div key={focus.title} className="eo-panel p-3">
