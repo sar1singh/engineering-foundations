@@ -12,6 +12,14 @@ Local copies were moved (not deleted) to:
 - `lab-hub/DAILY_JOURNAL.md` — 1,051-line private journal
 - `internal-track-accelerator/` — quarantined study app (source only; `node_modules`/`/.next` not moved)
 
+Phase 1 privacy backup outside the repository:
+
+`C:/Users/sar1s/Documents/MyWork/sarwanlabs-private-backup/2026-12-27/`
+
+- `resume.pdf` and `Sarwan_Singh_Software_Architect_Resume.pdf` (identical 475,193-byte PDFs)
+- Four legacy client-named project images (private manifest `C:/Users/sar1s/Documents/MyWork/sarwanlabs-private-backup/2026-12-27/MANIFEST.txt`)
+- The Shiplink case-study markdown
+
 ## Removed from the public tree
 
 | Path | Reason |
@@ -31,6 +39,9 @@ Local copies were moved (not deleted) to:
 | `04-portfolio/lab-hub/content/DAILY_JOURNAL.md` | Private journal copied from `lifeos-hq` |
 | `apps/internal-track-accelerator/` | Quarantined study app containing client/SAD-style content; not needed by the public portfolio or EngineeringOS |
 | `04-portfolio/_archive/legacy-static/` | Old portfolio archive with employer/client names in its bio and project entries |
+| Root/public resume PDFs | Confidential employer/client text; removed from public worktree after private backup; `/resume` no longer links the public PDF |
+| Four legacy client-named project images | Client-named legacy images; removed from public worktree after private backup; not linked |
+| Shiplink case-study markdown | Internal/client case-study markdown; removed from public worktree after private backup; not linked |
 
 ## Redacted (file kept)
 
@@ -49,7 +60,8 @@ Local copies were moved (not deleted) to:
 ## Verification
 
 - `git grep` for the configured confidential terms across tracked public paths: expected zero. The audit/spec and scrub log record the finding without names; the raw reference folder is untracked, git-ignored, and kept outside the repository.
-- A CI/pre-commit guard now blocks new matches in `04-portfolio`, `apps`, `03-projects/EngineeringOS/src`, and `README.md`.
+- `bash scripts/check-privacy.sh` → clean. The privacy gate adds PDF text extraction with `pdftotext`, filename scanning for confidential/legacy names, and image metadata review (`file`) plus a manual image-content/EXIF/screenshot review requirement.
+- CI runs the privacy gate and installs `poppler-utils` for PDF text extraction. Git history is not rewritten.
 
 ## What this does not do
 

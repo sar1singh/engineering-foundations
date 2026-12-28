@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-27
 - **Repository:** `sar1singh/engineering-foundations` (PUBLIC), branch `main`
-- **Base commit:** `0cd3e9f` ("Wire Solution Architect track as opt-in; scrub names from root README (#2)")
+- **Base commit:** `0cd3e9f` at audit time. The remote merge/Phase 1 base is `8460eb792cf91ef28b28a369eb1724ad760707f4`; local `main` remains stale at `0cd3e9f`.
 - **Mode:** read-only inspection. No application code was changed for this document.
 - **Scope:** whole repository, not just `03-projects/EngineeringOS`.
 
@@ -31,7 +31,7 @@ Method: every claim below was checked against a file in the working tree or via 
 01-learning/                    empty (notes destination, unused)
 02-practice/dsa/                DSA practice material
 03-projects/EngineeringOS/      Next.js 16 App Router app: curriculum, progress, interview, quality gates
-04-portfolio/sarwanlabs/         Active SarwanLabs portfolio: Next.js static export, 9 page routes, 6 design exercises
+04-portfolio/sarwanlabs/         Active SarwanLabs portfolio: Next.js static export, 12 route modules (9 existing + `/systems-lab` + `/case-studies` + `/case-studies/[slug]`), 6 design exercises
 04-portfolio/case-studies/      Case-study content
 04-portfolio/_archive/          legacy static site + archived Astro project (with node_modules/dist)
 04-portfolio/                   PORTFOLIO_REDESIGN_SPEC.md, resume PDF
@@ -92,12 +92,12 @@ Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/
 ## 4. Portfolio inventory
 
 - `04-portfolio/lab-hub`: working Next.js hub; `/work` and `/work/[slug]` render `content/projects.ts`; `/learn` renders `content/learning.ts`; `/lab` and `/d/[slug]` are demo shells. README documents ports 3000/3001/3002 and a Docker Compose setup; demos are placeholder nginx static pages. **Retired 2026-12-27** — moved outside the public repo to a secure backup.
-- `04-portfolio/sarwanlabs/`: new static-first SarwanLabs portfolio (Next.js App Router, 8 routes, 6 projects), built 2026-12-27 with no lab-hub code or design carryover.
+- `04-portfolio/sarwanlabs/`: new static-first SarwanLabs portfolio (Next.js App Router, 12 route modules, 6 projects), built 2026-12-27 with no lab-hub code or design carryover. `/projects` and `/projects/[slug]` are shared-component compatibility wrappers; `/case-studies` and `/case-studies/[slug]` are canonical routes.
 - `04-portfolio/case-studies`: case-study content (inventory not exhaustively enumerated in this pass).
 - `04-portfolio/_archive/legacy-static`: old single-page site (`index.html`, `data.js`, `app.js`, `admin.html`).
 - `04-portfolio/_archive/sarwanlabs-astro-decap`: full Astro project (including `dist/`, `node_modules/`, `NDA_GUARDRAILS.md`, deploy plan). Generated/build output should not be carried forward.
 - `04-portfolio/Sarwan_Singh_Software_Architect_Resume.pdf`: resume artifact.
-- `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md`: prior spec (light-first editorial, hosting/domain plan, NDA guardrails). It references former employer names and is dated 2026-12-22; needs the confidentiality pass below.
+- `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md`: prior light-first editorial spec replaced by the approved dark graphite/cobalt/amber Stitch direction; privacy gate added; resume PDF and legacy assets removed/quarantined from the public worktree.
 - **Gaps:** no SarwanLabs home/about/resume/work/architecture/labs/demos/writing/contact set as an editorial site; no MDX/markdown content pipeline; no video/embed model; no public-demo registry; no accessibility/perf baseline.
 
 ---
@@ -132,7 +132,7 @@ Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/
 
 **Two products, one identity, no shared runtime.**
 
-- **SarwanLabs (public, static-first):** Next.js static export (existing app framework), light-first neutral editorial design, strong typography, thin rules, technical diagrams as inline SVG/MDX, generous whitespace. Routes: `/`, `/about`, `/resume`, `/work`, `/work/[slug]`, `/architecture`, `/labs`, `/demos`, `/writing`, `/writing/[slug]`, `/contact`. Content in MDX/markdown with frontmatter (project, demo, writing, diagram). No database, no auth, no server functions at launch. Deploy only with explicit approval; DNS/domain not purchased.
+- **SarwanLabs (public, static-first):** Next.js static export (existing app framework), approved dark graphite/cobalt/amber Stitch design, Inter/JetBrains Mono, strong typography, thin rules, technical diagrams as inline SVG, generous whitespace. Current route modules: `/`, `/about`, `/experience`, `/projects`, `/projects/[slug]`, `/architecture`, `/writing`, `/resume`, `/contact`, `/systems-lab`, `/case-studies`, `/case-studies/[slug]`. `/projects` and `/projects/[slug]` are shared-component compatibility wrappers; `/case-studies` and `/case-studies/[slug]` are canonical. Content in TS data with evidence/provenance; no database, no auth, no server functions at launch. Deploy only with explicit approval; DNS/domain not purchased. This map is a corrected target/addendum; the pre-correction `/work`, `/labs`, `/demos`, and `/writing/[slug]` routes are historical and are not current.
 - **EngineeringOS (private/local, stateful):** remains the source of truth for curriculum, progress, assessments, sessions, and career-readiness. Existing Next.js/Prisma app evolves in place; storage abstraction stays; new tables for sessions/events/assessments/submissions; planner reads progress and emits one recommendation with prerequisite risk.
 - **Connection:** portfolio consumes curated, published summaries (MDX/JSON), not live learner data. No bi-directional sync. AI provider stays behind a replaceable interface; no new agent framework.
 - **Design guardrails:** no gradients/glassmorphism/dashboard-card-grid patterns, no fake metrics, no auto-playing motion, accessible contrast and keyboard flow, mobile-first PWA shell later (service worker + notifications only after a device test; no claim of background delivery).
@@ -145,7 +145,7 @@ Next.js App Router at `app/` (not `src/app`), routes `/work`, `/work/[slug]`, `/
 |---|---|---|---|
 | 0 | This audit/spec | Founder review; decisions recorded on visibility, content scrub, first milestone | — |
 | 1 | Verified spec + backlog owner (this doc, then refinements) | Scope frozen for phase 2; no code changes | Phase 0 |
-| 2 | SarwanLabs static prototype: home, about, work index + one case study, resume, responsive, light editorial, `npm run build` passing | Locally viewable; no confidential strings; Lighthouse a11y/perf sanity check; PR reviewed | Phase 1 |
+| 2 | SarwanLabs static prototype: home, about, projects index + details, resume, Systems Lab landing, Case Studies index/detail, responsive, dark Stitch, `npm run build` passing | Locally viewable; no confidential strings; privacy gate clean; screenshot/DOM checklist; PR reviewed | Phase 1 |
 | 3 | Reconcile career execution track with canonical syllabus: explicit method spine, map/reuse the one existing topic, 10 mapping decisions, no duplicate IDs | Mapping doc updated; tests for IDs/prereqs; no new syllabus store | Phase 1 |
 | 4 | Learner state: sessions/events/assessments/submissions tables, repository methods, validated events, migration path check | Migration runs; events carry source/timestamp/evidence; UI reads service | Phase 3 |
 | 5 | Autonomous planner + teaching protocol: diagnostic → lesson → checks → exercise → assessment → feedback → next; override with prerequisite warning | Planner tests with fixture progress; no topic complete from view alone | Phase 4 |
@@ -180,7 +180,7 @@ Rules: one phase per PR where possible; no deployment/domain/VPS without explici
 - [ ] No `node_modules`/`dist`/`.next` committed; archive content excluded from the prototype.
 - [ ] This document updated with decisions: repository visibility position, content-scrub list, and any deferred items.
 - [ ] Tests/quality gates run on the changed app and results recorded honestly (including pre-existing failures).
-- [ ] Branch, commit, and PR opened; not merged; no changes to `main` beyond the merge.
+- [ ] Phase 1 branch `feat/sarwanlabs-stitch` is isolated and uncommitted; no commit/PR/merge; no changes to `main` beyond the merged PR #3.
 
 **Not in this milestone:** the full nine phases, PWA, calendar/Telegram integrations, database migrations, or deployment.
 
@@ -190,4 +190,14 @@ Rules: one phase per PR where possible; no deployment/domain/VPS without explici
 
 The portfolio direction was corrected: `lab-hub` must not be reused or extended. The SarwanLabs build is fresh at `04-portfolio/sarwanlabs/` with its own design system, information architecture, and page set (home, about, experience, projects, architecture, writing, resume, contact). `lab-hub` was retired and moved outside the public repository to a secure backup. Sections 1.3 and 4 describe the pre-correction state; the "reuse the app skeleton" consequence is withdrawn.
 
-Verification at build time: `npm run build` passes (17 routes), all routes return 200, no horizontal overflow at 1280/390, no broken images, all tap targets ≥44px, and no confidential strings in the new app. The prototype is static-first (no database); dynamic behavior is deferred.
+Verification at build time: `npm run build` passes with 12 route modules and all dynamic detail outputs; `/systems-lab`, `/case-studies`, `/projects`, and all project/case-study detail routes return 200; no horizontal overflow at 1280/390; no broken images; all tap targets ≥44px; privacy gate clean; 15/15 tests pass. The prototype is static-first (no database); animations, interactive lab topology, case-study playback, contact backend, new content, deployment, commits, PRs, and `main` changes are deferred.
+
+---
+
+## 11. Phase 1 implementation addendum (2026-12-27)
+
+- Worktree: `../sarwanlabs-stitch` at `8460eb792cf91ef28b28a369eb1724ad760707f4`; branch `feat/sarwanlabs-stitch`; uncommitted. The existing `feat/integration-api` worktree was not modified.
+- File scope includes `app/globals.css`, `app/layout.tsx`, shared header/footer, new `app/systems-lab/page.tsx`, new `app/case-studies/page.tsx` + `app/case-studies/[slug]/page.tsx`, shared `CaseStudiesIndex`/`ProjectDetail`, compatibility wrappers for `app/projects/page.tsx` and `app/projects/[slug]/page.tsx`, navigation/content tests, privacy test, CI workflow, and documentation/privacy files.
+- Privacy: private backup at `C:/Users/sar1s/Documents/MyWork/sarwanlabs-private-backup/2026-12-27/`; public worktree removed the root/public resume PDFs, `proj-*` client images, and the Shiplink case-study markdown. `scripts/check-privacy.sh` adds PDF text extraction, filename scanning, and image metadata review. No history rewrite, deployment, commit, PR, or `main` change.
+- Verification: 15/15 tests; typecheck/build pass; static export includes 12 route modules and all dynamic detail outputs; `out/resume.pdf` intentionally absent. Automated browser checks: 174 assertions, 0 failures, 0 console/page errors across 12 routes at 1280/390 plus reduced-motion/focus checks. Screenshots and `docs/phase1/screenshots/checklist.md` are in the worktree. Pixel-level visual review remains unavailable in this environment; the checklist is DOM/layout-based and screenshots are provided for human review.
+- Remaining risk: historical Git exposure remains; the public history still contains earlier blobs. That requires a separate founder decision and is not fixed by this uncommitted worktree.

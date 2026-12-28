@@ -1,14 +1,14 @@
 # PR #3 Review and Remediation Report
 
 - **PR:** #3 — `docs/phase0-audit-and-spec`
-- **Review date:** 2026-12-27
-- **Status:** OPEN, **not merged**; `main` untouched
-- **Implementation commit:** `1be5156` (this report is a follow-up commit)
+- **Review date:** 2026-12-27 (status corrected 2026-12-27)
+- **Status:** MERGED `2026-12-26T20:53:19Z`; merge commit `8460eb792cf91ef28b28a369eb1724ad760707f4`; base `main`. Local `main` is stale at `0cd3e9f`; local PR branch head is `e92bc697423000433f25e3a1e2fb378288f10246`. CI checks `app` and `guard` passed on the PR and merged-push runs.
+- **Implementation commit:** `1be5156` (pre-merge head work); merge commit `8460eb7`.
 
 ## 1. Files changed and why
 
 - `README.md` — rewritten as a clean public introduction; removed career strategy, notice-period details, fallback-track status, compensation references, and private paths.
-- `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md` — replaced the retired two-page/`/demos`/B1-referenced spec with the current nine-route IA, design system, content model, static-first deployment, and verification.
+- `04-portfolio/PORTFOLIO_REDESIGN_SPEC.md` — replaced the retired two-page/`/demos`/B1-referenced spec with the current nine-route IA (Phase 1 adds `/systems-lab`, `/case-studies`, and `/case-studies/[slug]` for 12 route modules), design system, content model, static-first deployment, and verification.
 - `docs/phase0/AUDIT_AND_SPEC.md` — marked the repository map as an as-of audit snapshot, added a post-correction map, labeled `lab-hub` historical/retired, documented `sarwanlabs` routes, and removed former employer/client names.
 - `docs/phase0/SCRUB_LOG.md` — removed names from entries, clarified the raw reference folder is outside the repo, and updated verification wording.
 - `scripts/check-no-confidential-content.sh` — rewritten without directory allowlists; scans the public surface plus `00-control` and `docs/phase0`, with optional path arguments for tests.
@@ -41,7 +41,7 @@ Evidence gathered:
 2. History rewrite (`git filter-repo`/replace-refs) + force-push + contact forks/clones; destructive, does not affect clones/forks already made, and requires explicit approval.
 3. Change visibility/private repository; requires approval and has public-portfolio consequences.
 
-**Merge blocker:** yes for full confidentiality — the historical exposure remains. This PR does not add new confidential content (guard clean), and the exposure is pre-existing. Do not merge until the founder chooses an option; this report makes no destructive changes.
+**Merge blocker:** historical confidentiality remains an unresolved founder decision. PR #3 merged on 2026-12-26 before this reconciliation; this report does not represent that merge as a confidentiality resolution. The merge itself did not add new confidential content (the working guard was clean), and no history rewrite, visibility change, or deployment was made.
 
 ## 4. Project provenance classification
 
@@ -62,36 +62,34 @@ Removed/revised wording such as “measured under a parallel spike”, “demons
 
 ## 6. Documentation corrections
 
-- `AUDIT_AND_SPEC.md`: as-of snapshot label, post-correction repository map, `lab-hub` marked retired/historical, `sarwanlabs` routes listed (9 page routes), former names removed.
-- `PORTFOLIO_REDESIGN_SPEC.md`: current IA, design system, content model, static-first hosting, verification, non-goals; removed B1 references, `/demos`, two-page assumptions, and retired paths.
+- `AUDIT_AND_SPEC.md`: as-of snapshot label, post-correction repository map, `lab-hub` marked retired/historical, `sarwanlabs` routes listed (9 existing route modules; 12 after Phase 1 adds `/systems-lab`, `/case-studies`, and `/case-studies/[slug]`), former names removed.
+- `PORTFOLIO_REDESIGN_SPEC.md`: current dark Stitch IA, design system, content model, static-first hosting, privacy gate, verification, non-goals; removed B1 references, `/demos`, two-page assumptions, and retired paths.
 - `README.md`: public-only introduction, run instructions, confidentiality rules, boundaries.
 - `SCRUB_LOG.md`: anonymized entries, raw folder outside the repo, verification wording.
 
 ## 7. Static export / hosting decision
 
-Static export is appropriate: no server-only features, no dynamic routes, no database. `next.config.mjs` sets `output: "export"` and `trailingSlash: true`; build writes `out/`. Verified outputs include `out/index.html`, `out/about/index.html`, `out/experience/index.html`, `out/projects/index.html`, `out/projects/concurrent-seat-booking/index.html`, `out/architecture/index.html`, `out/writing/index.html`, `out/resume/index.html`, `out/contact/index.html`, and `out/resume.pdf`.
+Static export is appropriate: no server-only features, no dynamic routes requiring a server, no database. `next.config.mjs` sets `output: "export"` and `trailingSlash: true`; build writes `out/`. The Phase 1 build adds `/systems-lab`, `/case-studies`, and `/case-studies/[slug]`; `/projects` and `/projects/[slug]` remain as shared-component wrappers. The PDF was removed/quarantined from the public surface before the build; `out/resume.pdf` is intentionally absent.
 
 Intended hosting remains S3 + CloudFront per `00-control/AWS_PLATFORM_BASELINE.md`; no deployment, domain purchase, or serverless function was added. Local preview: `npm run build` then `npm run start` (`npx serve out`).
 
 ## 8. Verification (local, actually run)
 
-- `bash scripts/check-no-confidential-content.sh` → clean.
+- `bash scripts/check-privacy.sh` → clean (text guard, PDF extraction when present, filename scan, image metadata review).
 - `npm run typecheck` → pass.
-- `npm run test` → 9/9 passing (content integrity, navigation, invalid slug, guard positive/negative/multi-path).
-- `npm run build` → pass; static export contains all nine page outputs plus the PDF.
-- PDF metadata: Title (Sarwan Singh / lead role), Creator (HeadlessChrome), Producer (Skia), dates 2026-11-06; no private filesystem paths or client names in metadata. PDF is copied to `out/resume.pdf`.
-
-The new CI workflow has not yet been observed running on GitHub Actions; the local commands above are the equivalent checks. CI must be green before merge.
+- `npm run test` → 15/15 passing (content integrity, navigation, invalid slug, guard positive/negative/multi-path, privacy filename/text fixtures).
+- `npm run build` → pass; static export includes `/systems-lab`, `/case-studies`, all six `/case-studies/[slug]` outputs, `/projects`, `/projects/[slug]`, and no `out/resume.pdf`.
+- PDF metadata was clean for paths/private names, but PDF text contains confidential employer/client names. The PDF is therefore quarantined; metadata checks are not a privacy guarantee. The privacy gate now extracts PDF text and scans filenames.
 
 ## 9. Remaining risks and merge blockers
 
 1. **Historical Git exposure** — material confidentiality blocker; requires a founder decision (accept, rewrite, or visibility change). Not fixed by this PR.
-2. **GitHub Actions** — workflow added but not yet confirmed green in CI; run it before merge.
-3. Resume content itself was not edited; metadata was checked and contains no private paths. If the resume text contains employer/client names, that is a separate content decision.
+2. **GitHub Actions** — PR #3 checks `app` and `guard` were green; the new Phase 1 workflow changes are uncommitted and have not been pushed/observed on GitHub yet.
+3. The resume PDF was removed/quarantined from the public worktree and backed up privately outside the repository. PDF text extraction is now part of the privacy gate. The current public history still contains the earlier PDF blob; no history rewrite was performed.
 4. `04-portfolio/_archive` and the raw reference folder exist only outside the repo now; any local copy outside the backup is out of scope.
 
 ## 10. Final commit and PR status
 
-- Implementation commit: `1be5156`.
-- This report is a follow-up commit on the same branch.
-- PR #3: **OPEN, not merged**; `main` untouched; no history rewrite, visibility change, or deployment.
+- PR #3 is MERGED. Merge commit: `8460eb792cf91ef28b28a369eb1724ad760707f4`; local PR head: `e92bc697423000433f25e3a1e2fb378288f10246`; local `main` is stale at `0cd3e9f`.
+- This report is a historical review artifact; it has been corrected for the merge/CI/status facts above. It is not a confidentiality resolution.
+- Phase 1 work is isolated in a separate worktree `feat/sarwanlabs-stitch` based on `8460eb7`; it is uncommitted and has no PR, merge, or `main` change.

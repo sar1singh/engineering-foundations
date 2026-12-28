@@ -3,9 +3,21 @@ import { getAllSlugs, getProject, projects } from "./content";
 
 describe("project content", () => {
   it("has six unique slugs", () => {
-    expect(projects).toHaveLength(6);
-    expect(new Set(getAllSlugs()).size).toBe(6);
-  });
+      expect(projects).toHaveLength(6);
+      expect(new Set(getAllSlugs()).size).toBe(6);
+    });
+
+    it("retains exactly three currently validated featured records", () => {
+      const featured = projects.filter((project) => project.featured);
+      expect(featured).toHaveLength(3);
+      expect(new Set(featured.map((project) => project.slug))).toEqual(
+        new Set([
+          "concurrent-seat-booking",
+          "outbox-resilience-observability",
+          "governed-rag-llm-gateway",
+        ]),
+      );
+    });
 
   it("records provenance and design-only evidence for every project", () => {
     for (const project of projects) {

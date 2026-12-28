@@ -4,20 +4,30 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out",
+    "start": "serve out",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:a11y": "playwright test",
+    "guard:privacy": "bash ../../scripts/check-privacy.sh"
   },
   "dependencies": {
-    "next": "15.5.4",
+    "next": "15.5.31",
     "react": "19.1.1",
     "react-dom": "19.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.55.1",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "serve": "14.2.8",
     "typescript": "^5",
-    "vitest": "^3"
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "sharp": "0.35.6",
+    "next": {
+      "postcss": "8.5.23"
+    }
   }
 }

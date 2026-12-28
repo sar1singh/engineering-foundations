@@ -3,36 +3,50 @@ import { projects } from "../lib/content";
 
 function Diagram() {
   return (
-    <svg viewBox="0 0 520 380" role="img" aria-label="Diagram of a request flowing through an API, a queue, workers, and a datastore">
-      <rect x="0" y="0" width="520" height="380" fill="#ece7db" />
-      <g fontFamily="ui-monospace, monospace" fontSize="13" fill="#17130e">
-        <rect x="40" y="60" width="110" height="56" fill="#f5f2ea" stroke="#17130e" strokeWidth="1.5" />
-        <text x="95" y="93" textAnchor="middle">Client</text>
+    <svg
+      viewBox="0 0 520 380"
+      role="img"
+      aria-label="Diagram of a request flowing through an API, a queue, workers, and a datastore"
+    >
+      <rect x="0" y="0" width="520" height="380" fill="#111216" />
+      <g fontFamily="ui-monospace, monospace" fontSize="13" fill="#f4f1ea">
+        <rect x="40" y="60" width="110" height="56" fill="#23262f" stroke="#6e8eff" strokeWidth="1.5" />
+        <text x="95" y="93" textAnchor="middle">
+          Client
+        </text>
 
-        <rect x="210" y="60" width="120" height="56" fill="#f5f2ea" stroke="#17130e" strokeWidth="1.5" />
-        <text x="270" y="93" textAnchor="middle">API</text>
+        <rect x="210" y="60" width="120" height="56" fill="#23262f" stroke="#6e8eff" strokeWidth="1.5" />
+        <text x="270" y="93" textAnchor="middle">
+          API
+        </text>
 
-        <rect x="400" y="60" width="80" height="56" fill="#f5f2ea" stroke="#17130e" strokeWidth="1.5" />
-        <text x="440" y="93" textAnchor="middle">Data</text>
+        <rect x="400" y="60" width="80" height="56" fill="#23262f" stroke="#6e8eff" strokeWidth="1.5" />
+        <text x="440" y="93" textAnchor="middle">
+          Data
+        </text>
 
-        <rect x="210" y="230" width="120" height="56" fill="#f5f2ea" stroke="#17130e" strokeWidth="1.5" />
-        <text x="270" y="263" textAnchor="middle">Workers</text>
+        <rect x="210" y="230" width="120" height="56" fill="#23262f" stroke="#6e8eff" strokeWidth="1.5" />
+        <text x="270" y="263" textAnchor="middle">
+          Workers
+        </text>
 
-        <rect x="400" y="230" width="80" height="56" fill="#f5f2ea" stroke="#17130e" strokeWidth="1.5" />
-        <text x="440" y="263" textAnchor="middle">Queue</text>
+        <rect x="400" y="230" width="80" height="56" fill="#23262f" stroke="#6e8eff" strokeWidth="1.5" />
+        <text x="440" y="263" textAnchor="middle">
+          Queue
+        </text>
 
-        <path d="M150 88 H205" stroke="#17130e" strokeWidth="1.5" strokeDasharray="5 7" />
-        <path d="M330 88 H395" stroke="#17130e" strokeWidth="1.5" strokeDasharray="5 7" />
-        <path d="M270 116 V225" stroke="#17130e" strokeWidth="1.5" strokeDasharray="5 7" />
-        <path d="M330 258 H395" stroke="#17130e" strokeWidth="1.5" strokeDasharray="5 7" />
-        <path d="M440 116 V225" stroke="#17130e" strokeWidth="1.5" strokeDasharray="5 7" />
+        <path d="M150 88 H205" stroke="#6e8eff" strokeWidth="1.5" strokeDasharray="5 7" />
+        <path d="M330 88 H395" stroke="#6e8eff" strokeWidth="1.5" strokeDasharray="5 7" />
+        <path d="M270 116 V225" stroke="#6e8eff" strokeWidth="1.5" strokeDasharray="5 7" />
+        <path d="M330 258 H395" stroke="#6e8eff" strokeWidth="1.5" strokeDasharray="5 7" />
+        <path d="M440 116 V225" stroke="#6e8eff" strokeWidth="1.5" strokeDasharray="5 7" />
       </g>
     </svg>
   );
 }
 
 export default function Home() {
-  const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const featured = projects.filter((project) => project.featured).slice(0, 3);
 
   return (
     <>
@@ -47,14 +61,24 @@ export default function Home() {
               in TypeScript/Node and AWS.
             </p>
             <div className="actions">
-              <Link className="btn" href="/projects">View work</Link>
-              <Link className="btn alt" href="/architecture">How I approach a system</Link>
+              <Link className="btn" href="/case-studies">
+                View work
+              </Link>
+              <Link className="btn alt" href="/architecture">
+                How I approach a system
+              </Link>
             </div>
           </div>
           <div className="hero-art">
             <Diagram />
-            <div className="art-head"><span>Request path</span><span>sync + async</span></div>
-            <div className="art-foot"><span>SarwanLabs</span><span>diagram 01</span></div>
+            <div className="art-head">
+              <span>Request path</span>
+              <span>sync + async</span>
+            </div>
+            <div className="art-foot">
+              <span>SarwanLabs</span>
+              <span>diagram 01</span>
+            </div>
           </div>
         </div>
       </section>
@@ -64,13 +88,13 @@ export default function Home() {
           <div className="sec-head">
             <div>
               <p className="index">01 — Selected work</p>
-              <h2>Built, measured, or documented end to end</h2>
+              <h2>Selected work, with the reasoning left in</h2>
             </div>
-            <Link href="/projects">All projects</Link>
+            <Link href="/case-studies">All case studies</Link>
           </div>
           <div className="rows">
             {featured.map((project, index) => (
-              <Link className="row" key={project.slug} href={`/projects/${project.slug}`}>
+              <Link className="row" key={project.slug} href={`/case-studies/${project.slug}`}>
                 <span className="idx">{String(index + 1).padStart(2, "0")}</span>
                 <span className="title">{project.title}</span>
                 <span className="meta">Design exercise · {project.year}</span>
@@ -119,8 +143,8 @@ export default function Home() {
           <div>
             <h3>Where to look next</h3>
             <p>
-              <Link href="/writing">Writing</Link> · <Link href="/experience">Experience</Link> ·{" "}
-              <Link href="/resume">Resume</Link>
+              <Link href="/writing">Writing</Link> · <Link href="/systems-lab">Systems Lab</Link> ·{" "}
+              <Link href="/experience">Experience</Link> · <Link href="/resume">Resume</Link>
             </p>
           </div>
         </div>

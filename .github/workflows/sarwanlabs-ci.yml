@@ -1,43 +1,60 @@
 name: sarwanlabs-ci
 
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches: [main, feat/sarwanlabs-stitch]
+  pull_request:
+    branches: [main, feat/sarwanlabs-stitch]
+
+permissions:
+  contents: read
 
 jobs:
   app:
+    name: app verification
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: 04-portfolio/sarwanlabs
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: 04-portfolio/sarwanlabs/package-lock.json
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run test
-      - run: npm run build
-      - name: Verify static export
-        run: |
-          test -f out/index.html
-          test -f out/about/index.html
-          test -f out/experience/index.html
-          test -f out/projects/index.html
-          test -f out/projects/concurrent-seat-booking/index.html
-          test -f out/architecture/index.html
-          test -f out/writing/index.html
-          test -f out/resume/index.html
-          test -f out/resume.pdf
-          test -f out/contact/index.html
+    timeout-minutes: 20
 
-  guard:
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Scan public paths for confidential content
-        run: bash scripts/check-no-confidential-content.sh
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        working-directory: 04-portfolio/sarwanlabs
+        run: npm ci
+
+      - name: Audit dependencies
+        working-directory: 04-portfolio/sarwanlabs
+        run: |
+          npm audit --audit-level=high
+          npm audit --omit=dev --audit-level=high
+
+      - name: Privacy guard
+        working-directory: 04-portfolio/sarwanlabs
+        run: npm run guard:privacy
+
+      - name: Typecheck
+        working-directory: 04-portfolio/sarwanlabs
+        run: npm run typecheck
+
+      - name: Unit tests
+        working-directory: 04-portfolio/sarwanlabs
+        run: npm run test
+
+      - name: Build and static export
+        working-directory: 04-portfolio/sarwanlabs
+        run: npm run build
+
+      - name: Install browsers
+        working-directory: 04-portfolio/sarwanlabs
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Browser tests
+        working-directory: 04-portfolio/sarwanlabs
+        run: npm run test:a11y

@@ -7,15 +7,20 @@ export default function Resume() {
       <section className="hero">
         <div className="wrap">
           <p className="index">Resume</p>
-          <h1>A short CV, and the full PDF.</h1>
-          <p className="lede">
-            Lead software engineer moving toward solution architecture. About a decade in backend and
-            distributed systems, with a focus on AWS, TypeScript/Node, and reliability.
-          </p>
-          <div className="actions">
-            <a className="btn" href="/resume.pdf" download>Download PDF (A4)</a>
-            <Link className="btn alt" href="/contact">Get in touch</Link>
-          </div>
+                    <h1>A short CV, and a conversation.</h1>
+                    <p className="lede">
+                      Lead software engineer moving toward solution architecture. About a decade in backend and
+                      distributed systems, with a focus on AWS, TypeScript/Node, and reliability. The full CV
+                      is available on request through the contact page; it is not hosted as a public file.
+                    </p>
+                    <div className="actions">
+                      <Link className="btn" href="/contact">
+                        Request the full CV
+                      </Link>
+                      <Link className="btn alt" href="/projects">
+                        See work
+                      </Link>
+                    </div>
         </div>
       </section>
 
